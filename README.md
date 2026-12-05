@@ -26,15 +26,15 @@ For local verification, choose the [tier](#verification-tiers) that covers the c
 bun run verify
 ```
 
-The full `verify` tier runs formatting, lint, type checking, workspace architecture and unused-code checks, unit tests, security audit, and a production build without requiring Chromium. The faster tiers omit some full-repository checks. Playwright browser tests run separately against the production preview (not the development server). Browser coverage includes keyboard navigation, clipboard success and failure recovery, mobile overflow, and automated WCAG 2.2 A/AA checks on desktop and mobile. Playwright requires its supported browser and operating-system libraries. If the browser cannot launch because system libraries are missing, use the official Playwright OS dependency instructions for your platform; no custom browser runtime is included.
+The full `verify` tier runs formatting, lint, type checking, Knip dependency and unused-code checks, rev-dep circular-import checks, unit tests, security audit, and a production build without requiring Chromium. The faster tiers omit some full-repository checks. Playwright browser tests run separately against the production preview (not the development server). Browser coverage includes keyboard navigation, clipboard success and failure recovery, mobile overflow, and automated WCAG 2.2 A/AA checks on desktop and mobile. Playwright requires its supported browser and operating-system libraries. If the browser cannot launch because system libraries are missing, use the official Playwright OS dependency instructions for your platform; no custom browser runtime is included.
 
 Run `bun run format` to format source files with Oxfmt and Markdown with [rumdl](https://github.com/rvben/rumdl). `bun run format:check` checks both without rewriting files. `bun run lint` includes Markdown lint; run `bun run lint:markdown` to check Markdown on its own. Bun installs the pinned rumdl version with the other development dependencies. Lefthook runs staged-only format and lint checks before commits and Commitlint validates commit messages; the supported hook manager restores unstaged content before fixes are staged.
 
 ## Verification tiers
 
 - `bun run verify:fast` runs formatting, source and Markdown lint, type checks, and workspace and script unit tests. It does not require a browser.
-- `bun run verify:affected` uses Turbo's affected package scope, then runs repository-wide formatter, script, architecture, unused-code, and documentation checks.
-- `bun run verify` runs the fast checks, full architecture/unused-code/docs checks, `bun audit`, and the production build. Choose this tier when the parent integration scope or the stated risk of an independent change warrants full coverage. It is not the default for every child issue or PR.
+- `bun run verify:affected` uses Turbo's affected package scope, then runs repository-wide formatter, script, Knip, rev-dep, and documentation checks.
+- `bun run verify` runs the fast checks, full Knip and rev-dep checks, documentation validation, `bun audit`, and the production build. Choose this tier when the parent integration scope or the stated risk of an independent change warrants full coverage. It is not the default for every child issue or PR.
 - `bun run test:e2e` runs Playwright against the production preview for material UI or user-journey changes, or when acceptance explicitly requires it. Reuse an installed browser; `bun run setup:browser` is an explicit one-time setup. If required locally and unavailable, use CI as a fallback.
 
 Select checks from the issue's native GitHub relationships, approved scope, change impact, acceptance criteria, and evidence freshness. Required branch checks always apply. Record checks run or reused with the candidate SHA, and explain any skipped checks.
@@ -46,14 +46,15 @@ Select checks from the issue's native GitHub relationships, approved scope, chan
 
 For multi-step work, keep the harness-native TODO current. The parent issue keeps a short handoff summary linking completed and remaining children, the current and next item, blockers, and the latest candidate and check evidence. Each child owns its acceptance and detailed evidence. Use parent/sub-issue links for ownership and `blocked-by` only for real execution dependencies. TODO status is not completion evidence.
 
-For one application's scoped checks, pass a Turbo filter, for example `bun run turbo lint typecheck test build --filter=web`. Run the workspace architecture and unused-code checks independently when needed:
+For one application's scoped checks, pass a Turbo filter, for example `bun run turbo lint typecheck test build --filter=web`. Run the dependency and circular-import checks independently when needed:
 
 ```sh
-bun run check:architecture
-bun run check:unused
+bun run check:deps:pkg
+bun run check:deps
+bun run check:circular
 ```
 
-The architecture check enforces the current `apps/` → `packages/` dependency direction, rejects circular dependencies, and checks that imports resolve. Render a dependency graph with dependency-cruiser's native reporters when needed, for example `bunx depcruise --output-type mermaid --include-only '^apps/|^packages/' apps packages`. Knip checks unused source files, internal exports, and dependencies. Package exports are treated as public API by default; Knip can optionally report unused export subpaths when that policy is useful for a workspace. The shared UI workspace keeps shadcn's `./hooks/*` export mapping so generated hooks have a supported import path; Knip reports a configuration hint for this mapping until the first hook file is generated. Both tools use static analysis, so dynamically loaded modules and runtime-generated references may need an explicitly justified configuration update.
+Knip checks package dependencies, unused source files, and internal exports across the Bun workspaces. The `packages/ui` source files are explicit Knip entries, while the web workspace uses Knip's built-in framework detection for TanStack Start, Vite, Vitest, and Playwright. Knip currently reports a pre-existing configuration hint for the `./src/hooks/**/*.ts` package export mapping; the checks still exit successfully. Rev-dep checks circular imports using the web TypeScript configuration and follows monorepo workspace packages. It currently excludes type-only imports. Both tools use static analysis, so dynamically loaded modules and runtime-generated references may need an explicitly justified configuration update.
 
 ## GitHub workflow
 

@@ -1,3 +1,13 @@
 [tools]
 bun = "1.4.5"
 node = "26.14.0"
+"npm:oxlint" = "1.96.0"
+"npm:oxfmt" = "0.81.0"
+"npm:tsrs" = "7.1.0-beta.tsrs9"
+"npm:knip" = "6.51.1"
+"npm:lefthook" = "2.3.1"
+"npm:rev-dep" = "3.4.0"
+"npm:turbo" = "2.11.13"
+"npm:@commitlint/cli" = "21.3.0"
+"pypi:check-jsonschema" = "0.40.0"
+typos = "1.53.0"

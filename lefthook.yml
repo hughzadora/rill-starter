@@ -18,6 +18,9 @@ pre-commit:
     - name: lint-markdown
       glob: "**/*.{markdown,md,mdown,mdx,mkd,mdwn}"
       run: bun run --bun rumdl check {staged_files}
+    - name: check-dependencies
+      glob: "**"
+      run: bun run check:deps:pkg && bun run check:circular
 
 commit-msg:
   jobs:

@@ -2,8 +2,6 @@
   "workspaces": {
     ".": {},
     "apps/web": {},
-    "packages/ui": {
-      "entry": ["src/**/*.{ts,tsx}"]
-    }
+    "packages/ui": {}
   }
 }

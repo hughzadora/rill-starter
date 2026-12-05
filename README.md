@@ -54,7 +54,7 @@ bun run check:deps
 bun run check:circular
 ```
 
-Knip checks package dependencies, unused source files, and internal exports across the Bun workspaces. The `packages/ui` source files are explicit Knip entries, while the web workspace uses Knip's built-in framework detection for TanStack Start, Vite, Vitest, and Playwright. Knip currently reports a pre-existing configuration hint for the `./src/hooks/**/*.ts` package export mapping; the checks still exit successfully. Rev-dep checks circular imports using the web TypeScript configuration and follows monorepo workspace packages. It currently excludes type-only imports. Both tools use static analysis, so dynamically loaded modules and runtime-generated references may need an explicitly justified configuration update.
+Knip checks package dependencies, unused source files, and internal exports across the Bun workspaces. It discovers UI entry points from the package's public exports and web entry points from its built-in framework detection. Knip reports a configuration hint for the `./src/hooks/**/*.ts` package export mapping until the starter has UI hooks; this hint does not fail the check. `check:circular` runs rev-dep with the web TypeScript configuration and follows workspace packages. It excludes type-only imports from cycle detection and rejects imports from shared packages into applications. Lefthook runs the package dependency and rev-dep checks after the staged format and lint jobs. Both tools use static analysis, so dynamic imports whose paths cannot be inferred may require configuration.
 
 ## GitHub workflow
 

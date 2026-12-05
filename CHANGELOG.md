@@ -1,6 +1,13 @@
 # Changelog
 
-All notable changes to the Foundation template are documented here. The root `package.json` is the authoritative template version; application and package versions describe their own workspaces and do not set the template version.
+All notable changes to the Rill Starter template are documented here. The root `package.json` is the authoritative template version; application and package versions describe their own workspaces and do not set the template version.
+
+## Unreleased
+
+### Changed
+
+- Renamed the starter template and its default application identity to Rill Starter.
+- Documented its reciprocal development relationship with Rill Framework.
 
 ## [0.1.0] - 2026-12-05
 

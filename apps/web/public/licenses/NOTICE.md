@@ -1,6 +1,6 @@
 # Third-party notices
 
-The Foundation web application and its browser build use the following third-party packages. Their license texts are provided alongside this file.
+The Rill Starter web application and its browser build use the following third-party packages. Their license texts are provided alongside this file.
 
 | Package                      |  Version | License    | Text                                                     |
 | ---------------------------- | -------: | ---------- | -------------------------------------------------------- |

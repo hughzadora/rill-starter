@@ -1,13 +1,17 @@
 import { AxeBuilder } from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 
-test("explains the foundation and supports the quick-start tabs", async ({ page }) => {
+test("explains Rill Starter and supports the quick-start tabs", async ({ page }) => {
   await page.goto("/")
 
   await expect(
     page.getByRole("heading", { level: 1, name: "Start with what already works." }),
   ).toBeVisible()
   await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible()
+  await expect(page.getByRole("link", { name: "rill" }).first()).toBeVisible()
+  await expect(page.locator("footer")).toContainText("rill")
+  await expect(page.locator("footer")).not.toContainText("foundation")
+  await expect(page).toHaveTitle("Rill Starter — Start with what already works.")
   await expect(page.getByRole("textbox", { name: "Install command" })).toHaveValue(
     "bun install --frozen-lockfile",
   )
@@ -27,11 +31,11 @@ test("explains the foundation and supports the quick-start tabs", async ({ page 
   )
 
   await page.keyboard.press("Tab")
-  const tabPanel = page.getByRole("tabpanel")
+  const tabPanel = page.getByRole("tabpanel", { name: "Verify" })
   await expect(tabPanel).toBeFocused()
   await expect(tabPanel).toHaveCSS("outline-style", "solid")
 
-  await page.getByRole("link", { name: "Explore the foundation" }).click()
+  await page.getByRole("link", { name: "Explore the Rill Starter" }).click()
   await expect(page).toHaveURL(/#stack$/)
   await expect(
     page.getByRole("heading", { name: "A deliberate technology stack." }),
@@ -48,7 +52,7 @@ test("respects the reduced-motion system preference", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/")
 
-  const primaryLink = page.getByRole("link", { name: "Explore the foundation" })
+  const primaryLink = page.getByRole("link", { name: "Explore the Rill Starter" })
   await primaryLink.hover()
   await expect(primaryLink).toHaveCSS("transform", "none")
   await expect(primaryLink).toHaveCSS("transition-property", "none")

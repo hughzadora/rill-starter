@@ -12,7 +12,7 @@ export const Route = createRootRoute({
         name: "viewport",
         content: "width=device-width, initial-scale=1",
       },
-      { title: "Foundation — Start with what already works." },
+      { title: "Rill Starter — Start with what already works." },
       {
         name: "description",
         content:

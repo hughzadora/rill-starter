@@ -11,4 +11,4 @@ This repository is an upstream-generated TanStack Start and Turborepo web starte
 - Maintained documentation lives in `docs/`. Read `docs/index.md` first, then only the active documents relevant to the task. Do not read `docs/archive/` unless supersession or decision history matters. Keep the owning document and its embedded Mermaid diagrams current when product behavior, data or API contracts, or architecture boundaries change, and run `bun run docs:index` after adding or moving a document.
 - Keep third-party license notices current when application or browser-build dependencies change.
 
-The optional [Foundation Skills](https://github.com/hughzadora/foundation-skills) repository provides reusable personal engineering preferences and brainstorming/grilling workflows. It is not required to install, run, or modify this starter.
+The optional [Rill Framework](https://github.com/hughzadora/rill-framework) repository provides the agent project-development framework and design used to develop Rill Starter. It is not required to install, run, or modify this starter.

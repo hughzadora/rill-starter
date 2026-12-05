@@ -1,10 +1,12 @@
-# Foundation
+# Rill Starter
 
-An upstream-first web starter built on the official TanStack Start and Turborepo ecosystem.
+*An upstream-first web starter built on the official TanStack Start and Turborepo ecosystem.*
 
-Foundation is a project template, not an application framework, agent harness, project management platform, or ongoing dependency. A project starts from its working web scaffold, then develops independently.
+---
 
-The starter targets full-stack web applications. Other project types should use their own appropriate native tooling rather than inherit an irrelevant web stack. Personal engineering preferences are maintained separately in Foundation Skills.
+Rill Starter is a project template, not an application framework, agent harness, project management platform, or ongoing dependency. The template is developed with Rill Framework; each project created from it owns its code and lifecycle independently.
+
+The starter targets full-stack web applications. Other project types should use their own appropriate native tooling rather than inherit an irrelevant web stack. Rill Framework provides the agent project-development framework and design used to develop this template.
 
 ## Quick start
 
@@ -131,11 +133,11 @@ gh pr view "$pr" -R "$repo" --json labels,milestone,assignees,reviewRequests,rev
 
 Read the metadata back. No reviewer requested, a pending review request, and an empty `reviewDecision` are different states, and none of them is a pass. An empty label, milestone, or assignee is a gap when the task calls for one; do not fill a field just to have a value.
 
-For metadata that has no suitable high-level `gh` command, use the documented endpoint with `gh api` and verify the result with a fresh read. For example, the Issues REST endpoint accepts a repository-local milestone number with `gh api --method PATCH "repos/$repo/issues/$issue" -F "milestone=$milestone_number"`; prefer `gh issue edit --milestone` when it is available. Foundation disables the repository Projects feature. A consumer repository administrator may choose to do the same with `gh repo edit "$repo" --enable-projects=false` and verify it with `gh api "repos/$repo" --jq .has_projects`. Using this template does not silently change consumer repository settings.
+For metadata that has no suitable high-level `gh` command, use the documented endpoint with `gh api` and verify the result with a fresh read. For example, the Issues REST endpoint accepts a repository-local milestone number with `gh api --method PATCH "repos/$repo/issues/$issue" -F "milestone=$milestone_number"`; prefer `gh issue edit --milestone` when it is available. Rill Starter disables the repository Projects feature. A consumer repository administrator may choose to do the same with `gh repo edit "$repo" --enable-projects=false` and verify it with `gh api "repos/$repo" --jq .has_projects`. Using this template does not silently change consumer repository settings.
 
 ## Template version
 
-The root `package.json` is the authoritative Foundation template version; workspace package versions describe those packages independently. The current template version and its change history are recorded in `CHANGELOG.md`. SemVer uses these rules:
+The root `package.json` is the authoritative Rill Starter template version; workspace package versions describe those packages independently. The current template version and its change history are recorded in `CHANGELOG.md`. SemVer uses these rules:
 
 - **Major:** an incompatible scaffold, workspace, or supported toolchain change that requires consumer migration.
 - **Minor:** a backward-compatible scaffold capability or supported tool added to new projects created from the template.
@@ -158,7 +160,7 @@ AGENTS.md              Repository-specific contribution guidance
 turbo.json             Turborepo task graph
 ```
 
-The web scaffold was created with the official shadcn/ui CLI using its TanStack Start monorepo template and Base UI primitives. Foundation does not maintain a custom project generator.
+The web scaffold was created with the official shadcn/ui CLI using its TanStack Start monorepo template and Base UI primitives. Rill Starter does not maintain a custom project generator.
 
 ## Included by default
 
@@ -175,13 +177,13 @@ Hono, Zod, TanStack Query, Drizzle, Better Auth, and Cloudflare services are not
 
 ## Project independence
 
-A project created from Foundation owns its code, configuration, data, infrastructure, and lifecycle. It does not need this repository, a Foundation service, Magpie, or a specific agent client at runtime. Use the upstream project directly when creating a new starter, then adapt the result to the product.
+A project created from Rill Starter owns its code, configuration, data, infrastructure, and lifecycle. It does not need this repository, Rill Framework, Magpie, or a specific agent client at runtime. Use the upstream project directly when creating a new starter, then adapt the result to the product.
 
-When adopting this template, replace the Foundation name and project description with the new product's identity. Replace or remove example content that does not describe the product. Add screenshots or badges only when they show the real product or link to a verified status; remove unverified placeholders.
+When adopting this template, replace the Rill Starter name and project description with the new product's identity. Replace or remove example content that does not describe the product. Add screenshots or badges only when they show the real product or link to a verified status; remove unverified placeholders. The [product blueprint](docs/product.md) and [documentation lifecycle guide](docs/guides/documentation.md) explain how to adapt the starter documents.
 
 ## Status
 
-Foundation is an experimental project template at version `0.1.0`; scaffold details and supported tooling may change as the template evolves. The runnable scaffold at [`61c98a1`](https://github.com/hughzadora/foundation/commit/61c98a1595107c3dfd5fa2010e3c393150864112) passed a clean frozen install and full local verification on Node.js 26.14.0 and Bun 1.4.5. No release tag or GitHub Release is published yet.
+Rill Starter is an experimental project template at version `0.1.0`; scaffold details and supported tooling may change as the template evolves. The pre-Rill scaffold at [`61c98a1`](https://github.com/hughzadora/rill-starter/commit/61c98a1595107c3dfd5fa2010e3c393150864112) passed a clean frozen install and full local verification on Node.js 26.14.0 and Bun 1.4.5. That evidence applies to the recorded commit, not this rename candidate. No release tag or GitHub Release is published yet.
 
 ## Product and documentation
 
@@ -190,20 +192,21 @@ Foundation is an experimental project template at version `0.1.0`; scaffold deta
 
 ## Contributing and security
 
-Propose work through the [GitHub issue chooser](https://github.com/hughzadora/foundation/issues/new/choose), which provides feature, bug, and engineering-task forms. Pull requests should include scope and verification evidence; the [pull request template](.github/pull_request_template.md) shows the expected fields. Select checks based on issue scope and integration impact using the [verification tiers](#verification-tiers).
+Propose work through the [GitHub issue chooser](https://github.com/hughzadora/rill-starter/issues/new/choose), which provides feature, bug, and engineering-task forms. Pull requests should include scope and verification evidence; the [pull request template](.github/pull_request_template.md) shows the expected fields. Select checks based on issue scope and integration impact using the [verification tiers](#verification-tiers).
 
-Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/hughzadora/foundation/security/advisories/new). Do not post vulnerability details in a public issue.
+Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/hughzadora/rill-starter/security/advisories/new). Do not post vulnerability details in a public issue.
 
-## Companion skills
+## Companion framework
 
-Personal engineering preferences and reusable ideation workflows are maintained separately in [Foundation Skills](https://github.com/hughzadora/foundation-skills). Install only the skills you want with the standard Skills CLI:
+[Rill Framework](https://github.com/hughzadora/rill-framework) is the agent project-development framework and design used to develop Rill Starter. The two projects dogfood each other: Rill Starter development uses Rill Framework, while real development feedback improves the framework.
 
-```sh
-npx skills add hughzadora/foundation-skills --skill foundation
-npx skills add hughzadora/foundation-skills --skill brainstorming --skill grilling
-```
+Install the complete Rill Framework plugin through a native plugin marketplace:
 
-These skills are optional. The starter works independently without an agent client, a Skills installation, or a Foundation service.
+- Claude Code: `/plugin marketplace add hughzadora/rill-framework`, then `/plugin install rill-framework@rill-framework`.
+- Codex: `codex plugin marketplace add hughzadora/rill-framework --ref main`, then open `/plugins` and install the complete Rill Framework plugin.
+- Oh My Pi (OMP): `/marketplace add hughzadora/rill-framework`, then `/plugin install rill-framework@rill-framework`.
+
+See the [Rill Framework installation guide](https://github.com/hughzadora/rill-framework#install) for current host-specific steps. Rill Framework is optional for projects created from Rill Starter; those projects can continue independently.
 
 ## Notices and license
 

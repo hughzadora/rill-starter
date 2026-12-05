@@ -10,12 +10,15 @@ The starter targets full-stack web applications. Other project types should use 
 
 ## Quick start
 
-Requirements: Bun 1.4.5 and Node.js 22.12 or later.
+Requirements: mise. Tool versions are pinned in [`mise.toml`](mise.toml).
 
 ```sh
+mise install
 bun install --frozen-lockfile
 bun run dev
 ```
+
+Bun manages dependencies and the committed `bun.lock` is authoritative.
 
 For local verification, choose the [tier](#verification-tiers) that covers the change. The complete suite is available via:
 

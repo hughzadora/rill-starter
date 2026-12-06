@@ -17,7 +17,7 @@ updated: 2026-12-05
 1. Create a Markdown file under `docs/` (not under `docs/archive/` unless it is archived).
 2. Add frontmatter with `schema_version`, `id`, `type`, `title`, `status`, `created`, and `updated`. Use a lowercase kebab-case `id` that has never been used before.
 3. Keep Mermaid diagrams as fenced blocks inside the document that owns the content. Do not add `.mmd` files or a separate diagrams directory.
-4. Run `bun run docs:index` to regenerate the indexes, `bun run check:docs` to validate metadata and index freshness, and `bun run lint:markdown` to check Markdown rules. `bun run format` uses the same rumdl configuration as the index generator.
+4. Run `bun run docs:index` when an index needs updating. The local verification phase checks the documents and indexes.
 
 ## States
 

@@ -6,6 +6,8 @@ import tailwindcss from "@tailwindcss/vite"
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [tailwindcss(), tanstackStart(), viteReact()],
+  server: { host: true },
+  preview: { host: true },
 })
 
 export default config

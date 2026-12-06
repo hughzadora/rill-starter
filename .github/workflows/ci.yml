@@ -6,10 +6,47 @@ permissions:
   contents: read
 
 jobs:
-  verify:
-    name: Verify
+  detect:
+    name: Detect Web workspace
+    runs-on: ubuntu-24.04
+    outputs:
+      web: ${{ steps.web.outputs.present }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - id: web
+        run: |
+          if [ -f apps/web/package.json ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  verify-core:
+    name: Verify core
+    needs: detect
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      MISE_ENABLE_TOOLS: node,bun,typos
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
+        with:
+          version: 2026.11.14
+          cache: false
+      - run: mise exec -- bun install --frozen-lockfile
+      - run: mise exec -- bun run verify
+
+  verify-web:
+    name: Verify Web
+    needs: detect
+    if: needs.detect.outputs.web == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     env:
       MISE_ENABLE_TOOLS: node,bun
     steps:
@@ -20,6 +57,10 @@ jobs:
         with:
           version: 2026.11.14
           cache: false
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('bun.lock') }}
       - run: mise exec -- bun install --frozen-lockfile
       - run: mise exec -- bun run setup:browser --with-deps
-      - run: mise exec -- bun run verify:integration
+      - run: mise exec -- bun run verify:web

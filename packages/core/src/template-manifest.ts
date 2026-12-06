@@ -1,0 +1,37 @@
+import { z } from "zod"
+
+const semver = z
+  .string()
+  .regex(
+    /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/,
+    "version must be SemVer",
+  )
+const bunVersion = z
+  .string()
+  .regex(/^bun@\d+\.\d+\.\d+$/, "packageManager must pin a Bun version")
+
+export const templateManifestSchema = z.object({
+  name: z.string().min(1),
+  version: semver,
+  private: z.literal(true),
+  workspaces: z.array(z.string().min(1)).min(1),
+  packageManager: bunVersion,
+  engines: z.object({ node: z.string().min(1) }).optional(),
+})
+
+export type TemplateManifest = z.infer<typeof templateManifestSchema>
+
+export type TemplateManifestResult =
+  | { ok: true; manifest: TemplateManifest }
+  | { ok: false; issues: string[] }
+
+export function validateTemplateManifest(input: unknown): TemplateManifestResult {
+  const result = templateManifestSchema.safeParse(input)
+  if (result.success) return { ok: true, manifest: result.data }
+  return {
+    ok: false,
+    issues: result.error.issues.map(
+      (issue) => `${issue.path.join(".") || "/"}: ${issue.message}`,
+    ),
+  }
+}

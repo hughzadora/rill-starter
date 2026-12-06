@@ -19,6 +19,8 @@ All notable changes to the Rill Starter template are documented here. The root `
 - Playwright and axe-core moved from the root manifest to the Web workspace, so non-Web installs do not include browser tooling.
 - Turborepo, Knip and rev-dep no longer hard-code Web workspace paths; rev-dep adds unresolved-import detection and fails on an empty workspace.
 - The root TypeScript check now covers repository scripts in addition to workspace packages.
+- The template manifest check enforces the SemVer 2.0.0 grammar, including prerelease and build metadata.
+- `bun run verify` no longer runs a build phase; the Web build runs in `bun run verify:web`, so the core gate never depends on a Web-only task.
 - Pre-commit runs only staged formatting and lint; full-repository dependency, cycle and boundary checks run in `bun run verify`.
 - The CI fallback runs core checks unconditionally and Web checks only when the Web workspace exists, with a cached Playwright browser.
 - The committed lockfile root workspace name matches the root manifest.

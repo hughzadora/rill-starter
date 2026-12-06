@@ -31,10 +31,29 @@ describe("validateTemplateManifest", () => {
     expect(result.ok).toBe(true)
   })
 
+  it("accepts build metadata", () => {
+    const result = validateTemplateManifest({ ...manifest, version: "1.2.3+build.7" })
+    expect(result.ok).toBe(true)
+  })
+
   it("rejects a non-SemVer template version", () => {
     const result = validateTemplateManifest({ ...manifest, version: "latest" })
     expect(result).toEqual({
       ok: false,
+      issues: ["version: version must be SemVer"],
+    })
+  })
+
+  it("rejects numeric identifiers with leading zeros", () => {
+    const result = validateTemplateManifest({ ...manifest, version: "01.2.3" })
+    expect(result).toMatchObject({
+      issues: ["version: version must be SemVer"],
+    })
+  })
+
+  it("rejects an empty prerelease identifier", () => {
+    const result = validateTemplateManifest({ ...manifest, version: "1.2.3-.." })
+    expect(result).toMatchObject({
       issues: ["version: version must be SemVer"],
     })
   })

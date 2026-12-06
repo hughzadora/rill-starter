@@ -32,7 +32,7 @@ After removal, also:
 | Command                  | Behavior without Web                                                     |
 | ------------------------ | ------------------------------------------------------------------------ |
 | `bun run verify:fast`    | Formatting, lint, docs, template manifest, spelling, types, unit tests    |
-| `bun run verify`         | Adds Knip, rev-dep, `bun audit`, and the workspace build                 |
+| `bun run verify`         | Adds Knip, rev-dep, and `bun audit`                                      |
 | `bun run verify:web`     | Fails: no `web` workspace matched                                        |
 | `bun run setup:browser`  | Fails: no `web` workspace matched                                        |
 | `bun run test:e2e`       | Fails: no `web` workspace matched                                        |

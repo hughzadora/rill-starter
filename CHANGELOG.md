@@ -7,9 +7,9 @@ All notable changes to the Rill Starter template are documented here. The root `
 ### Added
 
 - Runnable TanStack Start web starter with a shared UI workspace.
-- Local verification with formatting, lint, type checks, unit tests, production builds, and browser tests.
-- Knip dependency and unused-code checks and rev-dep circular-import and module-boundary checks.
-- GitHub issue and pull request templates with native issue types and metadata.
+- Local verification tiers for formatting, lint, type checks, unit tests, and production builds; Playwright browser tests run separately.
+- Knip for dependency and unused-code checks; rev-dep for circular imports and module boundaries.
+- GitHub issue forms that set native Issue Types, plus a pull request template for scope and verification evidence.
 - Schema-validated documentation index and archive lifecycle, plus a product-blueprint starter.
 - Scoped verification guidance and validated Markdown authoring with rumdl.
 - TypeScript 7.0.2 checking with native `tsc`, mise-pinned developer tools, and Lefthook with Commitlint.

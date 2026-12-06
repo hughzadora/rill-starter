@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/hughzadora/foundation/docs/frontmatter.schema.json",
-  "title": "Foundation document frontmatter",
+  "$id": "https://github.com/hughzadora/rill-starter/docs/frontmatter.schema.json",
+  "title": "Rill Starter document frontmatter",
   "description": "Shared frontmatter schema for maintained Markdown documents under docs/. The ID registry keeps retired IDs reserved.",
   "type": "object",
   "additionalProperties": true,

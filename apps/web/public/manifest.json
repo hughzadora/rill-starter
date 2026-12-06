@@ -1,6 +1,6 @@
 {
-  "name": "Foundation",
-  "short_name": "Foundation",
+  "name": "Rill Starter",
+  "short_name": "Rill",
   "description": "An opinionated, upstream-first starting point for production-quality web applications.",
   "start_url": "/",
   "display": "standalone",

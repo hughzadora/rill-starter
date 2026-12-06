@@ -69,7 +69,7 @@ function WorkspacePreview() {
           <span className="bg-muted-foreground/30 size-2 rounded-full" />
         </div>
         <span className="text-muted-foreground font-mono text-[0.65rem]">
-          foundation / workspace
+          rill-starter / workspace
         </span>
       </div>
       <div className="p-5 max-sm:p-4">
@@ -155,9 +155,9 @@ export function HomePage() {
             href="#top"
           >
             <span className="bg-primary text-primary-foreground grid size-8 place-items-center rounded-lg text-lg font-bold tracking-[-0.08em]">
-              f
+              r
             </span>
-            <span>foundation</span>
+            <span>rill</span>
           </a>
           <nav
             aria-label="Main navigation"
@@ -175,7 +175,7 @@ export function HomePage() {
           </nav>
           <a
             className="border-border bg-card hover:text-primary inline-flex min-h-10 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors"
-            href="https://github.com/hughzadora/foundation"
+            href="https://github.com/hughzadora/rill-starter"
             rel="noreferrer"
             target="_blank"
           >
@@ -218,19 +218,19 @@ export function HomePage() {
                   className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-xs font-semibold shadow-sm transition-all motion-safe:hover:-translate-y-px motion-reduce:transition-none"
                   href="#stack"
                 >
-                  Explore the foundation <ArrowUpRight className="size-3.5" />
+                  Explore the Rill Starter <ArrowUpRight className="size-3.5" />
                 </a>
                 <a
                   className="border-border bg-card hover:border-primary/30 hover:bg-accent inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-4 text-xs font-semibold transition-colors"
-                  href="https://github.com/hughzadora/foundation-skills"
+                  href="https://github.com/hughzadora/rill-framework"
                   rel="noreferrer"
                   target="_blank"
                 >
-                  Explore companion skills <ArrowUpRight className="size-3.5" />
+                  Explore Rill Framework <ArrowUpRight className="size-3.5" />
                 </a>
               </div>
               <ul
-                aria-label="Foundation principles"
+                aria-label="Rill Starter principles"
                 className="text-muted-foreground mt-8 flex flex-wrap gap-x-5 gap-y-3 p-0 text-[0.68rem] max-sm:gap-x-3"
               >
                 {["Upstream first", "Built to be changed", "No platform lock-in"].map(
@@ -388,9 +388,9 @@ export function HomePage() {
             href="#top"
           >
             <span className="bg-primary text-primary-foreground grid size-7 place-items-center rounded-md text-base font-bold">
-              f
+              r
             </span>
-            foundation
+            rill
           </a>
           <p className="max-sm:order-1 max-sm:w-full">Project code is MIT licensed.</p>
           <div className="flex items-center gap-4">
@@ -402,7 +402,7 @@ export function HomePage() {
             </a>
             <a
               className="hover:text-primary inline-flex items-center gap-1 transition-colors"
-              href="https://github.com/hughzadora/foundation"
+              href="https://github.com/hughzadora/rill-starter"
               rel="noreferrer"
               target="_blank"
             >

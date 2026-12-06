@@ -1,7 +1,6 @@
 {
   "workspaces": {
-    ".": {},
-    "apps/web": {},
-    "packages/ui": {}
-  }
+    ".": {}
+  },
+  "ignoreBinaries": ["typos"]
 }

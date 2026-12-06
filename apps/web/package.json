@@ -10,7 +10,8 @@
     "lint": "oxlint --deny-warnings",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "setup:browser": "playwright install chromium --only-shell"
   },
   "dependencies": {
     "@tanstack/react-router": "1.170.46",
@@ -22,6 +23,8 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "22.20.7",
     "@types/react": "19.3.3",

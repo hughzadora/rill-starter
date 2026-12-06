@@ -1,12 +1,12 @@
 # Rill Starter
 
-*An upstream-first web starter built on the official TanStack Start and Turborepo ecosystem.*
+*An upstream-first TypeScript starter built on Bun workspaces and Turborepo, with an optional TanStack Start web application.*
 
 ---
 
 Rill Starter is a project template, not an application framework, agent harness, project management platform, or ongoing dependency. The template is developed with Rill Framework; each project created from it owns its code and lifecycle independently.
 
-The starter targets full-stack web applications. Other project types should use their own appropriate native tooling rather than inherit an irrelevant web stack. Rill Framework provides the agent project-development framework and design used to develop this template.
+The starter targets TypeScript projects that may deliver through a web application, CLI, API, or another interface. The common baseline is TypeScript, Bun, Zod, and mise. Web delivery is an optional capability: remove `apps/web` and `packages/ui` when the product does not use it, and the core gates continue to verify the remaining workspaces. Rill Framework provides the agent project-development framework and design used to develop this template.
 
 ## Quick start
 
@@ -18,14 +18,18 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Bun manages dependencies and the committed `bun.lock` is authoritative.
+Bun manages dependencies and the committed `bun.lock` is authoritative. After changing workspace manifests, run `bun install` to update the lockfile.
+
+`bun run dev` and `bun run preview` listen on all interfaces, so the Web application is reachable from other devices on the local network. Vite still rejects unknown hostnames through `server.allowedHosts`; access it by LAN IP, or add a hostname to that option when a product needs one.
 
 ## Local CI
 
-- **Before a PR:** `bun run verify:fast` checks formatting, lint, docs, types, and unit tests.
-- **Integration candidate:** `bun run verify:integration` adds dependency checks, audit, build, and Chromium tests. Install Chromium once with `bun run setup:browser`.
+- **Before a PR:** `bun run verify:fast` checks formatting, lint, documentation, the template manifest, spelling, types, and unit tests.
+- **Core integration:** `bun run verify` adds dependency and architecture checks and the dependency audit. It does not run a build, install a browser, or depend on the Web workspace, so it works unchanged for non-Web projects.
+- **Web integration:** `bun run verify:web` builds the web application and runs its Playwright and axe-core checks. Install the Chromium headless shell once with `bun run setup:browser`; tests run headless and never download or launch the full browser.
+- **Everything:** `bun run verify:integration` runs the core and Web phases. Use it only when the Web workspace exists.
 
-If the required environment is unavailable locally, run [CI fallback](https://github.com/hughzadora/rill-starter/actions/workflows/ci.yml) on the candidate branch. It runs the same integration command. Markdown checks are included in both local phases.
+If the required environment is unavailable locally, run [CI fallback](https://github.com/hughzadora/rill-starter/actions/workflows/ci.yml) on the candidate branch. It always runs the core checks and runs the Web checks only when `apps/web` is present.
 
 ## Template version
 
@@ -41,31 +45,44 @@ Version tags use annotated Git tags (`v<version>`) on the exact verified `main` 
 
 ```text
 apps/
-  web/                 TanStack Start application and browser tests
+  web/                 Optional TanStack Start application and browser tests
 packages/
-  ui/                  Shared shadcn/ui components and design tokens
+  core/                Zod contracts shared by every project type
+  ui/                  Optional shared shadcn/ui components and design tokens
 docs/
   index.md             Generated entry point to active documentation
   guides/              Maintained Markdown documents
-scripts/               Documentation validation and index generation
+scripts/               Documentation, template manifest, and index checks
+licenses/              License text for core template dependencies
 AGENTS.md              Repository-specific contribution guidance
 turbo.json             Turborepo task graph
 ```
 
-The web scaffold was created with the official shadcn/ui CLI using its TanStack Start monorepo template and Base UI primitives. Rill Starter does not maintain a custom project generator.
+The web scaffold was created with the official shadcn/ui CLI using its TanStack Start monorepo template and Base UI primitives. Rill Starter does not maintain a custom project generator or a second template tree.
+
+## Optional Web delivery
+
+The template ships the runnable web application so a Web project starts from a working slice. A project that delivers through another interface removes it instead of carrying an unused stack:
+
+```sh
+rm -rf apps/web packages/ui
+bun install
+```
+
+Then update the project's own documentation, remove the Web sections from `THIRD-PARTY-NOTICES.md`, and drop the `web` references in the root scripts if the product does not need them. The committed lockfile is regenerated by `bun install`; `bun install --frozen-lockfile` applies only to an unmodified checkout.
+
+Without the Web workspace, `bun run verify` still runs against `packages/core` and the repository scripts, and it neither installs Playwright/axe-core nor invokes Chromium. `bun run verify:web`, `bun run test:e2e`, and `bun run setup:browser` report that no `web` workspace matched rather than silently passing. See the [optional Web guide](docs/guides/optional-web.md) for the full removal and verification steps.
 
 ## Included by default
 
 - Bun workspaces and Turborepo
-- React, TypeScript, Vite 8, TanStack Start and Router
-- shadcn/ui with Base UI, Tailwind CSS v4, Motion, and Geist
-- Oxlint, Oxfmt, TypeScript checking, Vitest, Playwright, and axe-core accessibility checks
+- TypeScript, Bun, and Zod contracts in `packages/core`
+- Oxlint, Oxfmt, TypeScript checking, Vitest, Knip, rev-dep, typos, and Lefthook with Commitlint
 - A validated Markdown documentation system with a shared frontmatter schema, generated index, and archive
-- A shared UI package with accessible button, badge, card, and tabs components
-- Third-party license notices for application and browser-build dependencies
-- Minimal repository guidance and a responsive example application
+- Optional: React, Vite 8, TanStack Start and Router, shadcn/ui with Base UI, Tailwind CSS v4, Motion, Geist, Playwright, and axe-core accessibility checks
+- Optional: a shared UI package with accessible button, badge, card, and tabs components
 
-Hono, Zod, TanStack Query, Drizzle, Better Auth, and Cloudflare services are not preinstalled obligations. Add them only when a product requirement needs them and qualify the current upstream integration.
+Hono, TanStack Query, Drizzle, Better Auth, and Cloudflare services are not preinstalled obligations. Add them only when a product requirement needs them and qualify the current upstream integration.
 
 ## Project independence
 
@@ -75,7 +92,7 @@ When adopting this template, replace the Rill Starter name and project descripti
 
 ## Status
 
-Rill Starter is an experimental project template at version `0.1.0`. See [CI runs](https://github.com/hughzadora/rill-starter/actions/workflows/ci.yml) for verification results.
+Rill Starter is an experimental project template at version `0.2.0`. See [CI runs](https://github.com/hughzadora/rill-starter/actions/workflows/ci.yml) for verification results.
 
 ## Product and documentation
 
@@ -102,5 +119,5 @@ See the [Rill Framework installation guide](https://github.com/hughzadora/rill-f
 
 ## Notices and license
 
-- [Third-party notices](THIRD-PARTY-NOTICES.md) — application and browser-build license inventory and bundled notice files.
+- [Third-party notices](THIRD-PARTY-NOTICES.md) — core and optional Web license inventory and bundled notice files.
 - [MIT license](LICENSE).

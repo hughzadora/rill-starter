@@ -7,12 +7,7 @@
     },
     "//#check:circular": {
       "cache": false,
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        ".rev-dep.config.json",
-        "apps/web/tsconfig.json",
-        "packages/ui/tsconfig.json"
-      ],
+      "inputs": ["$TURBO_DEFAULT$", ".rev-dep.config.json"],
       "outputs": []
     },
     "build": {

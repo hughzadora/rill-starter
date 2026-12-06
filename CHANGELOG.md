@@ -2,6 +2,33 @@
 
 All notable changes to the Rill Starter template are documented here. The root `package.json` is the authoritative template version; application and package versions describe their own workspaces and do not set the template version.
 
+## 0.2.0
+
+### Added
+
+- A `packages/core` Zod contract package that validates the template manifest invariants, with tests and `bun run check:template`.
+- `bun run check:typos` in the core fast gate, wiring the mise-pinned `typos` tool.
+- Core and Web verification phases: `bun run verify` runs without Web or Chromium, and `bun run verify:web` builds and browser-tests only the Web workspace.
+- Documented removal of the optional Web workspaces and their tooling.
+
+### Changed
+
+- Web delivery is optional. A non-Web project keeps the TypeScript, Bun and Zod baseline and passes the core gates after removing `apps/web` and `packages/ui`.
+- The Web dev and preview servers listen on all interfaces, so the application is reachable over the local network.
+- Playwright runs headless and installs only the Chromium headless shell, so Web tests do not download or launch the full browser.
+- Playwright and axe-core moved from the root manifest to the Web workspace, so non-Web installs do not include browser tooling.
+- Turborepo, Knip and rev-dep no longer hard-code Web workspace paths; rev-dep adds unresolved-import detection and fails on an empty workspace.
+- The root TypeScript check now covers repository scripts in addition to workspace packages.
+- The template manifest check enforces the SemVer 2.0.0 grammar, including prerelease and build metadata.
+- `bun run verify` no longer runs a build phase; the Web build runs in `bun run verify:web`, so the core gate never depends on a Web-only task.
+- Pre-commit runs only staged formatting and lint; full-repository dependency, cycle and boundary checks run in `bun run verify`.
+- The CI fallback runs core checks unconditionally and Web checks only when the Web workspace exists, with a cached Playwright browser.
+- The committed lockfile root workspace name matches the root manifest.
+
+### Removed
+
+- Full-repository Knip and rev-dep checks from the pre-commit hook.
+
 ## 0.1.0
 
 Initial version of the Rill Starter template.

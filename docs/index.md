@@ -7,4 +7,5 @@ Active documents. Read this first, then only the documents relevant to the task.
 | Type | ID | Title | Updated |
 | --- | --- | --- | --- |
 | guide | [documentation](./guides/documentation.md) | Documentation lifecycle | 2026-12-05 |
+| guide | [optional-web](./guides/optional-web.md) | Optional Web delivery | 2026-12-06 |
 | product | [product](./product.md) | Product blueprint (starter) | 2026-12-05 |

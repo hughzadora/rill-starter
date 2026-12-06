@@ -2,18 +2,22 @@
 
 All notable changes to the Rill Starter template are documented here. The root `package.json` is the authoritative template version; application and package versions describe their own workspaces and do not set the template version.
 
-## Unreleased
+## 0.1.0
 
-### Changed
-
-- Renamed the starter template and its default application identity to Rill Starter.
-- Documented its reciprocal development relationship with Rill Framework.
-
-## [0.1.0] - 2026-12-05
+Initial version of the Rill Starter template.
 
 ### Added
 
 - Runnable TanStack Start web starter with a shared UI workspace.
-- Local verification suite with formatting, lint, type checks, unit tests, production build, and browser tests.
-- Workspace architecture and unused-code checks using dependency-cruiser and Knip.
-- Documented template SemVer and annotated Git tag policy.
+- Local verification tiers for formatting, lint, type checks, unit tests, and production builds; Playwright browser tests run separately.
+- Knip for dependency and unused-code checks; rev-dep for circular imports and module boundaries.
+- GitHub issue forms that set native Issue Types, plus a pull request template for scope and verification evidence.
+- Schema-validated documentation index and archive lifecycle, plus a product-blueprint starter.
+- Scoped verification guidance and validated Markdown authoring with rumdl.
+- TypeScript 7.0.2 checking with native `tsc`, mise-pinned developer tools, and Lefthook with Commitlint.
+- Documented template SemVer and immutable annotated Git tag policy.
+
+### Changed
+
+- Renamed the starter template and default application identity to Rill Starter.
+- Documented its reciprocal development relationship with Rill Framework.

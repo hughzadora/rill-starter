@@ -1,39 +1,25 @@
-name: CI
+name: CI fallback
 
-on:
-  pull_request:
-    branches: [main]
-  push:
-    branches: [main]
-  merge_group:
+on: workflow_dispatch
 
 permissions:
   contents: read
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   verify:
     name: Verify
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      MISE_ENABLE_TOOLS: node,bun
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
         with:
-          node-version-file: mise.toml
-          package-manager-cache: false
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
-      - run: bun install --frozen-lockfile
-      - if: github.event_name == 'pull_request'
-        run: bun run verify:fast
-      - if: github.event_name != 'pull_request'
-        run: bun run verify
-      - if: github.event_name != 'pull_request'
-        run: bun run setup:browser --with-deps
-      - if: github.event_name != 'pull_request'
-        run: bun run test:e2e
+          version: 2026.11.14
+          cache: false
+      - run: mise exec -- bun install --frozen-lockfile
+      - run: mise exec -- bun run setup:browser --with-deps
+      - run: mise exec -- bun run verify:integration

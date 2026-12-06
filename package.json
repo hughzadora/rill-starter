@@ -26,6 +26,7 @@
     "docs:index": "bun scripts/check-docs.ts --write",
     "verify:fast": "bun run format:check && bun run lint && bun run check:docs && bun run typecheck && bun run test && bun run test:scripts",
     "verify": "bun run verify:fast && turbo run check:deps check:circular && bun audit && bun run build",
+    "verify:integration": "bun run verify && bun run test:e2e",
     "setup:browser": "playwright install chromium --only-shell",
     "test:scripts": "vitest run --root ."
   },

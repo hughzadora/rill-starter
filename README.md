@@ -20,14 +20,12 @@ bun run dev
 
 Bun manages dependencies and the committed `bun.lock` is authoritative.
 
-## CI
+## Local CI
 
-[GitHub Actions](.github/workflows/ci.yml) runs two phases:
+- **Before a PR:** `bun run verify:fast` checks formatting, lint, docs, types, and unit tests.
+- **Integration candidate:** `bun run verify:integration` adds dependency checks, audit, build, and Chromium tests. Install Chromium once with `bun run setup:browser`.
 
-- **Pull requests:** formatting, lint, documentation validation, type checks, and unit tests. Run `bun run verify:fast` to reproduce these checks locally.
-- **Integration:** on `main` and in the merge queue if enabled, run full verification (`bun run verify`) plus Chromium tests against the production preview.
-
-Use `bun run format` to fix formatting locally. Markdown checks do not require a separate command.
+If the required environment is unavailable locally, run [CI fallback](https://github.com/hughzadora/rill-starter/actions/workflows/ci.yml) on the candidate branch. It runs the same integration command. Markdown checks are included in both local phases.
 
 ## Template version
 

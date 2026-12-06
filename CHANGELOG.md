@@ -2,9 +2,9 @@
 
 All notable changes to the Rill Starter template are documented here. The root `package.json` is the authoritative template version; application and package versions describe their own workspaces and do not set the template version.
 
-## [0.1.0] - Unreleased
+## 0.1.0
 
-The annotated `v0.1.0` tag has not been created. The release date will be recorded when that tag is authorized and published.
+Initial version of the Rill Starter template.
 
 ### Added
 

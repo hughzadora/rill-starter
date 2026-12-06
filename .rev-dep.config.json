@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jayu/rev-dep/3.4.0/config-schema/2.2.schema.json",
+  "configVersion": "2.2",
+  "workspaces": [
+    {
+      "path": ".",
+      "tsConfigPath": "apps/web/tsconfig.json",
+      "followMonorepoPackages": true,
+      "circularImportsDetection": {
+        "ignoreTypeImports": true
+      },
+      "moduleBoundaries": [
+        {
+          "name": "no-shared-to-app",
+          "pattern": "packages/**",
+          "deny": ["apps/**"]
+        }
+      ]
+    }
+  ]
+}

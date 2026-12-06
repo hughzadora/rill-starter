@@ -9,7 +9,7 @@ Initial version of the Rill Starter template.
 ### Added
 
 - Runnable TanStack Start web starter with a shared UI workspace.
-- Local verification tiers for formatting, lint, type checks, unit tests, and production builds; Playwright browser tests run separately.
+- GitHub Actions runs fast checks on pull requests and full verification with Chromium after merge.
 - Knip for dependency and unused-code checks; rev-dep for circular imports and module boundaries.
 - GitHub issue forms that set native Issue Types, plus a pull request template for scope and verification evidence.
 - Schema-validated documentation index and archive lifecycle, plus a product-blueprint starter.

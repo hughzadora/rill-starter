@@ -24,9 +24,8 @@
     "check:unused": "bun run check:deps",
     "check:docs": "bun scripts/check-docs.ts",
     "docs:index": "bun scripts/check-docs.ts --write",
-    "verify:fast": "bun run format:check && bun run lint && bun run typecheck && bun run test && bun run test:scripts",
-    "verify:affected": "turbo lint typecheck test build --affected && bun run format:check && bun run test:scripts && turbo run check:deps check:circular && bun run check:docs",
-    "verify": "bun run verify:fast && turbo run check:deps check:circular && bun run check:docs && bun audit && bun run build",
+    "verify:fast": "bun run format:check && bun run lint && bun run check:docs && bun run typecheck && bun run test && bun run test:scripts",
+    "verify": "bun run verify:fast && turbo run check:deps check:circular && bun audit && bun run build",
     "setup:browser": "playwright install chromium --only-shell",
     "test:scripts": "vitest run --root ."
   },

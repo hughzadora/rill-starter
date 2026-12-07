@@ -141,6 +141,7 @@ See the [Rill Framework installation guide](https://github.com/hughzadora/rill-f
 
 - [Documentation index](docs/index.md) — canonical entry point for maintained project documentation.
 - [Product blueprint](docs/product.md) — optional starter for recording product intent, workflows, acceptance criteria, open decisions, and related Mermaid diagrams. Replace its examples with approved product decisions or remove it.
+- [Repository identity](docs/guides/repository-identity.md) — how the metadata contract, drift check, and sync work.
 - [Third-party notices](THIRD-PARTY-NOTICES.md) — core and optional Web license inventory and bundled notice files.
 
 ## License

@@ -1,0 +1,36 @@
+{
+  "$schema": "./repo-metadata.schema.json",
+  "schema_version": 1,
+  "repository": "hughzadora/rill-starter",
+  "writable": {
+    "description": "An upstream-first TypeScript starter for Bun workspaces and Turborepo, with optional TanStack Start web delivery.",
+    "homepage": "",
+    "topics": ["bun", "starter-template", "tanstack-start", "turborepo", "typescript"]
+  },
+  "identity": {
+    "name": "Rill Starter",
+    "maturity": "experimental",
+    "version_source": "package.json"
+  },
+  "readme_markers": ["**Status:** Experimental, template version {version}."],
+  "assets": {
+    "social_preview": {
+      "path": ".github/social-preview.png",
+      "width": 1280,
+      "height": 640,
+      "max_bytes": 1048576
+    }
+  },
+  "protected": {
+    "visibility": "public",
+    "is_template": true,
+    "note": "Visibility, the template flag, branch protection, and security settings change only through an explicit Owner decision in the GitHub UI; sync never writes them."
+  },
+  "server_derived": [
+    "stargazers_count",
+    "forks_count",
+    "subscribers_count",
+    "open_issues_count",
+    "pushed_at"
+  ]
+}

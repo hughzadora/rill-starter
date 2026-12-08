@@ -5,12 +5,14 @@ type: guide
 title: Documentation lifecycle
 status: active
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-08
 ---
 
 # Documentation lifecycle
 
 `docs/` holds the project's maintained Markdown documentation. Each maintained document starts with YAML frontmatter validated against [`frontmatter.schema.json`](../frontmatter.schema.json). The index and archive listing are generated; do not edit them by hand.
+
+`README.md` is generated too, but from [`rill-compiler.json`](../../rill-compiler.json) rather than `docs/`. Edit the input document, then run `bun run readme:build`; `bun run check:readme` fails when the committed README and the render disagree.
 
 ## Write a document
 

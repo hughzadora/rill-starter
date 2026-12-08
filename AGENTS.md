@@ -3,6 +3,7 @@
 This repository is an upstream-first TypeScript starter built on Bun workspaces and Turborepo. The common baseline is TypeScript, Bun, and Zod; the TanStack Start web application and shared shadcn/ui package are optional capabilities. Keep the implementation close to documented upstream conventions and avoid creating a custom project generator or a second template tree.
 
 - Use Bun workspaces and the committed lockfile. Do not introduce a second package manager. Run `bun install` after changing workspace manifests.
+- `README.md` is generated: edit `rill-compiler.json` and run `bun run readme:build`; never hand-edit the README. `bun run check:readme` fails on drift and runs inside `bun run verify:fast`. The compiler is installed at an exact released version from Rill Framework's GitHub Releases, not from npm.
 - Follow TanStack Start, Base UI, shadcn/ui, Tailwind CSS, and Turborepo APIs and generated structure when the Web workspace is present.
 - Keep the default starter small. Add persistence, authentication, APIs, and cloud bindings only when the starter itself needs them.
 - Keep deployable applications in `apps/` and genuinely shared code in `packages/`. `packages/core` holds contracts used by every project type; shared UI stays in `packages/ui` only for Web projects.

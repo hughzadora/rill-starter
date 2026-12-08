@@ -15,7 +15,7 @@
         "oxfmt": "0.81.0",
         "oxlint": "1.96.0",
         "rev-dep": "3.4.0",
-        "rill-compiler": "https://github.com/hughzadora/rill-framework/releases/download/v0.1.0/rill-compiler-0.1.0.tgz",
+        "rill-compiler": "https://github.com/hughzadora/rill-framework/releases/download/v0.2.0/rill-compiler-0.2.0.tgz",
         "rumdl": "0.3.11",
         "turbo": "2.11.13",
         "typescript": "7.0.2",
@@ -1034,7 +1034,7 @@
 
     "rev-dep": ["rev-dep@3.4.0", "", { "optionalDependencies": { "@rev-dep/darwin-arm64": "3.4.0", "@rev-dep/darwin-x64": "3.4.0", "@rev-dep/linux-arm64": "3.4.0", "@rev-dep/linux-x64": "3.4.0", "@rev-dep/win32-x64": "3.4.0" }, "bin": { "rev-dep": "bin.js" } }, "sha512-N/imnPKHoHJwcKX44rDSLutwJBV6tHeR72uKXOtT8xKb/O7oxefVG6hTiRmVIwQJCl9fwqauwhzOjcEOp6dC3g=="],
 
-    "rill-compiler": ["rill-compiler@https://github.com/hughzadora/rill-framework/releases/download/v0.1.0/rill-compiler-0.1.0.tgz", { "dependencies": { "ajv": "8.20.0", "eta": "4.6.1" }, "bin": { "rill-compiler": "./bin/rill-compiler.ts" } }, "sha512-KVL5CSB2Tg2E7+N8NiE2kJEdy55NgaKYcQUGDXjf554SrUl4Q8HcTjk0HA6nJE7oSlOOsdvHNJviWYTRoxLCDw=="],
+    "rill-compiler": ["rill-compiler@https://github.com/hughzadora/rill-framework/releases/download/v0.2.0/rill-compiler-0.2.0.tgz", { "dependencies": { "ajv": "8.20.0", "eta": "4.6.1" }, "bin": { "rill-compiler": "./bin/rill-compiler.ts", "rill-quality": "./bin/rill-quality.ts" } }, "sha512-TohyRuQmebjgKAprP59CHW/ceaI35JtO4h3LMPbT6NN3+Zz7INHK6WAMdBDM+IWZFZo1WI2AenjuicK/wiHucA=="],
 
     "rolldown": ["rolldown@1.3.4", "", { "dependencies": { "@oxc-project/types": "=0.160.0", "@rolldown/pluginutils": "^1.0.0" }, "optionalDependencies": { "@rolldown/binding-android-arm-eabi": "1.3.4", "@rolldown/binding-android-arm64": "1.3.4", "@rolldown/binding-darwin-arm64": "1.3.4", "@rolldown/binding-darwin-x64": "1.3.4", "@rolldown/binding-freebsd-x64": "1.3.4", "@rolldown/binding-linux-arm-gnueabihf": "1.3.4", "@rolldown/binding-linux-arm64-gnu": "1.3.4", "@rolldown/binding-linux-arm64-musl": "1.3.4", "@rolldown/binding-linux-ppc64-gnu": "1.3.4", "@rolldown/binding-linux-s390x-gnu": "1.3.4", "@rolldown/binding-linux-x64-gnu": "1.3.4", "@rolldown/binding-linux-x64-musl": "1.3.4", "@rolldown/binding-openharmony-arm64": "1.3.4", "@rolldown/binding-wasm32-wasi": "1.3.4", "@rolldown/binding-win32-arm64-msvc": "1.3.4", "@rolldown/binding-win32-x64-msvc": "1.3.4" }, "bin": { "rolldown": "./bin/cli.mjs" } }, "sha512-p2rq4bfBmF0M6yaR8+A89fbkBQynZI2fxUW4G07eq9kpctAkpo7q5BZ4X4Mo4XZ7HHROu33cX9PeopUFN6u+2Q=="],
 

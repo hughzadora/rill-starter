@@ -127,7 +127,7 @@ Without the Web workspace, `bun run verify` still runs against `packages/core` a
 ## Checks
 
 - **Before a PR:** `bun run verify:fast` checks formatting, lint, documentation, the template manifest, repository metadata, spelling, types, and unit tests.
-- **Core integration:** `bun run verify` adds dependency and architecture checks and the dependency audit. It does not run a build, install a browser, or depend on the Web workspace, so it works unchanged for non-Web projects.
+- **Core integration:** `bun run verify` adds the shipped Rill quality gate (`rill-quality rules` from the `rill-compiler` package, requiring Semgrep via mise), dependency and architecture checks, and the dependency audit. It does not run a build, install a browser, or depend on the Web workspace, so it works unchanged for non-Web projects.
 - **Web integration:** `bun run verify:web` builds the web application and runs its Playwright and axe-core checks. Install the Chromium headless shell once with `bun run setup:browser`; tests run headless and never download or launch the full browser.
 - **Everything:** `bun run verify:integration` runs the core and Web phases. Use it only when the Web workspace exists.
 

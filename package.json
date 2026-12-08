@@ -50,7 +50,7 @@
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
     "rev-dep": "3.4.0",
-    "rill-compiler": "https://github.com/hughzadora/rill-framework/releases/download/v0.1.0/rill-compiler-0.1.0.tgz",
+    "rill-compiler": "https://github.com/hughzadora/rill-framework/releases/download/v0.2.0/rill-compiler-0.2.0.tgz",
     "rumdl": "0.3.11",
     "turbo": "2.11.13",
     "typescript": "7.0.2",

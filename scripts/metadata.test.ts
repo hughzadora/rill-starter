@@ -87,7 +87,7 @@ describe("repo metadata schema", () => {
 
 describe("version source", () => {
   test("reads the declared version", () => {
-    expect(readVersion(ROOT, metadata.identity.version_source)).toBe("0.2.0")
+    expect(readVersion(ROOT, metadata.identity.version_source)).toBe("0.2.1")
   })
 
   test("returns null for a missing manifest", () => {

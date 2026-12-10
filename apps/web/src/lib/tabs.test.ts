@@ -18,8 +18,8 @@ it("propagates vertical orientation to the tablist, tabs, and panel", () => {
     ),
   )
 
-  expect(markup).toMatch(/<div[^>]*data-orientation="vertical"[^>]*role="tablist"/)
-  expect(markup).toMatch(/<button[^>]*data-orientation="vertical"[^>]*role="tab"/)
-  expect(markup).toMatch(/<div[^>]*data-orientation="vertical"[^>]*role="tabpanel"/)
+  expect(markup).toMatch(/<div[^>]*data-orientation="vertical"[^>]*role="tablist"/u)
+  expect(markup).toMatch(/<button[^>]*data-orientation="vertical"[^>]*role="tab"/u)
+  expect(markup).toMatch(/<div[^>]*data-orientation="vertical"[^>]*role="tabpanel"/u)
   expect(markup).not.toContain('data-orientation="horizontal"')
 })

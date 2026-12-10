@@ -1,10 +1,19 @@
 import { spawnSync } from "node:child_process"
 import { readdirSync, readFileSync } from "node:fs"
 import { join, relative, sep } from "node:path"
-import Ajv, { type SchemaObject } from "ajv/dist/2020"
+import Ajv from "ajv/dist/2020"
 import { parse } from "yaml"
 
 type Status = "draft" | "active" | "archived"
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value)
+
+const isStatus = (value: unknown): value is Status =>
+  value === "draft" || value === "active" || value === "archived"
+
+const errorMessage = (error: unknown) =>
+  error instanceof Error ? error.message : String(error)
 
 type Document = {
   id: string
@@ -58,9 +67,34 @@ function parseFrontmatter(path: string, text: string, errors: string[]): unknown
   try {
     return parse(text.slice(4, end))
   } catch (error) {
-    errors.push(`${path}: invalid YAML frontmatter (${(error as Error).message})`)
+    errors.push(`${path}: invalid YAML frontmatter (${errorMessage(error)})`)
     return undefined
   }
+}
+
+/**
+ * Narrow validated frontmatter to the document shape the rest of the check
+ * uses. The schema already enforced these fields; this keeps the TypeScript
+ * side honest at the same boundary instead of asserting over `unknown`.
+ */
+function toDocument(data: unknown, path: string): Document | null {
+  if (!isRecord(data)) return null
+  const { id, type, title, status, updated, superseded_by } = data
+  if (typeof id !== "string" || typeof type !== "string" || typeof title !== "string") {
+    return null
+  }
+  if (!isStatus(status) || typeof updated !== "string") return null
+  if (superseded_by !== undefined && typeof superseded_by !== "string") return null
+  const supersedes: string[] = []
+  const listed = data.supersedes
+  if (listed !== undefined) {
+    if (!Array.isArray(listed)) return null
+    for (const entry of listed) {
+      if (typeof entry !== "string") return null
+      supersedes.push(entry)
+    }
+  }
+  return { id, type, title, status, updated, superseded_by, supersedes, path }
 }
 
 const sortByTypeThenId = (a: Document, b: Document) =>
@@ -68,7 +102,7 @@ const sortByTypeThenId = (a: Document, b: Document) =>
 
 const escapeTableCell = (cell: string) =>
   cell
-    .replace(/\s*[\r\n]+\s*/g, " ")
+    .replace(/\s*[\r\n]+\s*/gu, " ")
     .replaceAll("\\", "\\\\")
     .replaceAll("|", "\\|")
 
@@ -136,7 +170,7 @@ function buildArchiveIndex(documents: Document[]): string {
       ["Type", "ID", "Title", "Superseded by", "Updated"],
       archived.map((document) => [
         document.type,
-        `[${document.id}](./${document.path.replace(/^archive\//, "")})`,
+        `[${document.id}](./${document.path.replace(/^archive\//u, "")})`,
         document.title,
         document.superseded_by ?? "—",
         document.updated,
@@ -149,15 +183,21 @@ function buildArchiveIndex(documents: Document[]): string {
 export function validateDocs(input: DocsInput, { checkIndexes = true } = {}): DocsResult {
   const errors: string[] = []
   const ajv = new Ajv({ allErrors: true, strict: false })
-  const validateFrontmatter = ajv.compile(input.schema as SchemaObject)
+  if (!isRecord(input.schema)) {
+    errors.push("frontmatter.schema.json: schema must be a JSON object")
+    return { errors, index: "", archiveIndex: "" }
+  }
+  const validateFrontmatter = ajv.compile(input.schema)
 
-  const registry = input.registry as { reserved?: unknown }
-  if (!registry || !Array.isArray(registry.reserved)) {
+  const registry = isRecord(input.registry) ? input.registry : null
+  const reservedEntries =
+    registry !== null && Array.isArray(registry.reserved) ? registry.reserved : []
+  if (reservedEntries.length === 0 && !Array.isArray(registry?.reserved)) {
     errors.push('id-registry.json: "reserved" must be an array')
   }
   const reserved = new Set<string>()
-  for (const id of Array.isArray(registry?.reserved) ? registry.reserved : []) {
-    if (typeof id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) {
+  for (const id of reservedEntries) {
+    if (typeof id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(id)) {
       errors.push(
         `id-registry.json: reserved entry ${JSON.stringify(id)} is not a valid id`,
       )
@@ -183,10 +223,10 @@ export function validateDocs(input: DocsInput, { checkIndexes = true } = {}): Do
       continue
     }
 
-    const document: Document = {
-      ...(data as Omit<Document, "path" | "supersedes">),
-      supersedes: (data as Document).supersedes ?? [],
-      path,
+    const document = toDocument(data, path)
+    if (document === null) {
+      errors.push(`${path}: frontmatter does not match the document contract`)
+      continue
     }
     const archived = path.startsWith("archive/")
     if (document.status === "archived" && !archived) {

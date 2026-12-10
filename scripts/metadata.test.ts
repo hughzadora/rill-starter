@@ -6,6 +6,7 @@ import {
   checkProtected,
   checkReadmeMarkers,
   compareRemote,
+  isRepoMetadata,
   pngSize,
   readVersion,
   substituteMarkers,
@@ -14,10 +15,22 @@ import {
 } from "./metadata"
 
 const ROOT = join(import.meta.dirname, "..")
-const readJson = (p: string) => JSON.parse(readFileSync(join(ROOT, p), "utf8"))
+const readJson = (p: string): unknown => JSON.parse(readFileSync(join(ROOT, p), "utf8"))
 
-const schema = readJson(".github/repo-metadata.schema.json") as object
-const metadata = readJson(".github/repo-metadata.json") as RepoMetadata
+const readJsonObject = (p: string): object => {
+  const value = readJson(p)
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    throw new Error(`${p} is not a JSON object`)
+  }
+  return value
+}
+
+const schema = readJsonObject(".github/repo-metadata.schema.json")
+const rawMetadata = readJson(".github/repo-metadata.json")
+if (!isRepoMetadata(rawMetadata)) {
+  throw new Error(".github/repo-metadata.json does not match the contract")
+}
+const metadata = rawMetadata
 
 /** A minimal 1x1 PNG, used where only the header matters. */
 const tinyPng = new Uint8Array([
@@ -28,14 +41,15 @@ const tinyPng = new Uint8Array([
 
 const valid = (m: unknown) => validateAgainstSchema(schema, m).valid
 
-type Mutable = {
-  writable: { description: string; homepage: string; topics: string[]; website?: string }
-  identity: { name: string; maturity: string; version_source: string }
-  assets: {
-    social_preview: { path: string; width: number; height: number; max_bytes: number }
-  }
+/** The declared social-preview asset, which the real contract always has. */
+const socialPreview = (m: RepoMetadata) => {
+  const asset = m.assets?.social_preview
+  if (asset === undefined)
+    throw new Error("the contract declares no social_preview asset")
+  return asset
 }
-const mutable = () => structuredClone(metadata) as unknown as Mutable
+
+const mutable = () => structuredClone(metadata)
 
 describe("repo metadata schema", () => {
   test("accepts the real contract", () => {
@@ -74,13 +88,14 @@ describe("repo metadata schema", () => {
 
   test("rejects an asset that is not a PNG path", () => {
     const bad = mutable()
-    bad.assets.social_preview.path = ".github/social-preview.svg"
+    socialPreview(bad).path = ".github/social-preview.svg"
     expect(valid(bad)).toBe(false)
   })
 
   test("rejects extra fields so the contract cannot silently grow", () => {
     const bad = mutable()
-    bad.writable.website = "https://example.com"
+    const writable: RepoMetadata["writable"] & { website?: string } = bad.writable
+    writable.website = "https://example.com"
     expect(valid(bad)).toBe(false)
   })
 })
@@ -154,7 +169,7 @@ describe("declared assets", () => {
       () => tinyPng,
       () => tinyPng.length,
     )
-    expect(results.some((r) => !r.ok && /512x512/.test(r.message))).toBe(true)
+    expect(results.some((r) => !r.ok && /512x512/u.test(r.message))).toBe(true)
   })
 
   test("fails when the asset exceeds its byte limit", () => {
@@ -163,7 +178,7 @@ describe("declared assets", () => {
       () => tinyPng,
       () => 100,
     )
-    expect(results.some((r) => !r.ok && /100 bytes, over 4/.test(r.message))).toBe(true)
+    expect(results.some((r) => !r.ok && /100 bytes, over 4/u.test(r.message))).toBe(true)
   })
 
   test("fails when the bytes are not a PNG", () => {
@@ -172,7 +187,7 @@ describe("declared assets", () => {
       () => new Uint8Array([0, 1, 2, 3]),
       () => 4,
     )
-    expect(results.some((r) => !r.ok && /not a PNG/.test(r.message))).toBe(true)
+    expect(results.some((r) => !r.ok && /not a PNG/u.test(r.message))).toBe(true)
   })
 
   test("pngSize rejects a truncated header", () => {
@@ -253,7 +268,7 @@ describe("protected settings", () => {
 
   test("reports a visibility change as protected drift, not a writable one", () => {
     const results = checkProtected(metadata, { ...remote, visibility: "private" })
-    expect(results.some((r) => !r.ok && /visibility/.test(r.message))).toBe(true)
+    expect(results.some((r) => !r.ok && /visibility/u.test(r.message))).toBe(true)
     expect(
       compareRemote(metadata, remote).every(
         (r) =>
@@ -266,6 +281,6 @@ describe("protected settings", () => {
 
   test("reports a template-flag change", () => {
     const results = checkProtected(metadata, { ...remote, is_template: false })
-    expect(results.some((r) => !r.ok && /template flag/.test(r.message))).toBe(true)
+    expect(results.some((r) => !r.ok && /template flag/u.test(r.message))).toBe(true)
   })
 })

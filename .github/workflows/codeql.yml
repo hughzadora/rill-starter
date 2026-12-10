@@ -1,0 +1,71 @@
+name: codeql
+
+# Code scanning for the repository's own languages.
+#
+#   - `pull_request` gates a change before it merges, scanning the PR head.
+#   - a push to `main` keeps the default branch's analysis current.
+#   - the weekly schedule catches a finding introduced by a dependency bump that
+#     no pull request carried, which is the case Dependabot creates regularly.
+#
+# Cost discipline: `ubuntu-latest` only, a per-job timeout, and `concurrency`
+# cancellation. The matrix lists only the languages this repository contains.
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+      - "**/*.png"
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+      - "**/*.png"
+  schedule:
+    - cron: "37 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # Required to upload SARIF results to GitHub code scanning.
+  security-events: write
+  # Only needed to let the analysis identify actions it depends on.
+  actions: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # TypeScript is the repository's only language. Bun runs the tests but
+          # emits no JavaScript into the repository, so `none` build mode
+          # analyses the sources directly.
+          - language: javascript-typescript
+            build-mode: none
+    steps:
+      - name: Check out the exact head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+
+      - name: Analyze (${{ matrix.language }})
+        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          category: "/language:${{ matrix.language }}"

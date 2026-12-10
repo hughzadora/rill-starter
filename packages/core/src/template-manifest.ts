@@ -4,12 +4,12 @@ import { z } from "zod"
 const semver = z
   .string()
   .regex(
-    /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/,
+    /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/u,
     "version must be SemVer",
   )
 const bunVersion = z
   .string()
-  .regex(/^bun@\d+\.\d+\.\d+$/, "packageManager must pin a Bun version")
+  .regex(/^bun@\d+\.\d+\.\d+$/u, "packageManager must pin a Bun version")
 
 export const templateManifestSchema = z.object({
   name: z.string().min(1),

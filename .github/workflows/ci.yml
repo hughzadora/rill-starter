@@ -1,66 +1,156 @@
-name: CI fallback
+name: ci
 
-on: workflow_dispatch
+# Every pull request into the default branch is verified in a clean Linux
+# environment, so a green local run cannot come from an unpushed file, a
+# phantom dependency, or a stale generated document. Manual dispatch is the
+# fallback when a local terminal is unavailable or its environment is suspect.
+#
+# The toolchain comes from `mise.toml`: the same file a developer uses, so CI
+# and the workstation resolve identical versions. Node follows the active LTS
+# line, and Bun is the single package manager, script runner, and test runtime.
+#
+# Cost discipline:
+#   - `ubuntu-latest` only (1x multiplier); no macOS or Windows runners.
+#   - Every job carries `timeout-minutes`, and `concurrency` cancels a
+#     superseded run, so a hung step cannot accumulate minutes unattended.
+#   - `permissions` is read-only: this workflow verifies, it never writes to the
+#     repository. Releases and deployments are separate, authorized workflows.
+#
+# The generated route tree is build output and is gitignored. `typecheck`
+# regenerates it through the app's own Vite pipeline, so a clean checkout needs
+# no committed copy and the quality gate never scans machine-generated code.
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  # One live run per branch: a newer commit supersedes the older verification so
+  # a stalled run cannot keep spending minutes against a head nobody reviews.
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  detect:
-    name: Detect Web workspace
-    runs-on: ubuntu-24.04
-    outputs:
-      web: ${{ steps.web.outputs.present }}
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Check out the exact head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - id: web
+          fetch-depth: 1
+
+      - name: Install the pinned toolchain from mise.toml
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: 2026.12.6
+          cache: true
+
+      - name: Install dependencies from the lockfile
+        run: mise exec -- bun install --frozen-lockfile
+
+      - name: Verify the repository
+        # One command, several processes: the first failing gate stops the run,
+        # and its output names the stage that failed.
+        run: mise exec -- bun run verify
+
+  detect-web:
+    name: detect web workspace
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      present: ${{ steps.workspace.outputs.present }}
+    steps:
+      - name: Check out the exact head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Detect the optional Web workspace
+        id: workspace
         run: |
+          set -eu
           if [ -f apps/web/package.json ]; then
             echo "present=true" >> "$GITHUB_OUTPUT"
           else
             echo "present=false" >> "$GITHUB_OUTPUT"
           fi
 
-  verify-core:
-    name: Verify core
-    needs: detect
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    env:
-      MISE_ENABLE_TOOLS: node,bun,typos,pypi:semgrep
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          persist-credentials: false
-      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
-        with:
-          version: 2026.11.14
-          cache: false
-      - run: mise exec -- bun install --frozen-lockfile
-      - run: mise exec -- bun run verify
-
   verify-web:
-    name: Verify Web
-    needs: detect
-    if: needs.detect.outputs.web == 'true'
-    runs-on: ubuntu-24.04
+    name: verify web
+    needs: detect-web
+    if: needs.detect-web.outputs.present == 'true'
+    runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      MISE_ENABLE_TOOLS: node,bun
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Check out the exact head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
+          fetch-depth: 1
+
+      - name: Install the pinned toolchain from mise.toml
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          version: 2026.11.14
-          cache: false
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+          version: 2026.12.6
+          cache: true
+
+      - name: Cache the Playwright browser
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: ${{ runner.os }}-playwright-${{ hashFiles('bun.lock') }}
-      - run: mise exec -- bun install --frozen-lockfile
-      - run: mise exec -- bun run setup:browser --with-deps
-      - run: mise exec -- bun run verify:web
+
+      - name: Install dependencies from the lockfile
+        run: mise exec -- bun install --frozen-lockfile
+
+      - name: Install the browser
+        run: mise exec -- bun run setup:browser --with-deps
+
+      - name: Build and exercise the running app
+        run: mise exec -- bun run verify:web
+
+  semgrep-security-scan:
+    name: semgrep (${{ github.event_name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Semgrep's own container ships the CLI, so there is no toolchain setup.
+    # Dependabot PRs are excluded because their token cannot reach the scan's
+    # permissions.
+    container:
+      image: semgrep/semgrep
+    if: github.actor != 'dependabot[bot]'
+    steps:
+      # Full history: the baseline commit needs a merge base to compute the
+      # changed-file set.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Choose the Semgrep baseline
+        id: baseline
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -eu
+          SHA="${PR_BASE_SHA:-${GITHUB_SHA}}"
+          if [ -z "${SHA}" ] || ! git cat-file -e "${SHA}^{commit}" 2>/dev/null; then
+            SHA="${GITHUB_SHA}"
+          fi
+          echo "commit=${SHA}" >> "${GITHUB_OUTPUT}"
+          echo "semgrep baseline: ${SHA}"
+
+      - name: Scan the change with the public ruleset
+        env:
+          SEMGREP_BASELINE_COMMIT: ${{ steps.baseline.outputs.commit }}
+        run: semgrep scan --config auto --error --disable-version-check

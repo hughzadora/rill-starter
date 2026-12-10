@@ -22,7 +22,7 @@ const doc = (fields: Record<string, unknown>, body = "Body\n") => {
   const yaml = Object.entries(fields)
     .map(
       ([key, value]) =>
-        `${key}: ${Array.isArray(value) ? `[${value.join(", ")}]` : value}`,
+        `${key}: ${Array.isArray(value) ? `[${value.join(", ")}]` : String(value)}`,
     )
     .join("\n")
   return `---\n${yaml}\n---\n\n${body}`

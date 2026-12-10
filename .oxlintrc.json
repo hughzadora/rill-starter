@@ -1,9 +1,14 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y", "vitest", "import"],
+  "options": {
+    "typeAware": true,
+    "denyWarnings": true
+  },
   "categories": {
     "correctness": "error",
-    "suspicious": "error"
+    "suspicious": "error",
+    "perf": "error"
   },
   "rules": {
     "typescript/no-explicit-any": "error",
@@ -16,7 +21,23 @@
       {
         "allow": ["**/*.css"]
       }
-    ]
+    ],
+    "typescript/no-non-null-assertion": "error",
+    "eslint/require-unicode-regexp": "error",
+    "typescript/consistent-type-imports": "error",
+    "eslint/sort-keys": "off",
+    "eslint/max-lines": "off",
+    "eslint/max-lines-per-function": "off",
+    "eslint/max-statements": "off",
+    "eslint/complexity": "off",
+    "eslint/no-magic-numbers": "off",
+    "typescript/prefer-readonly-parameter-types": "off",
+    "typescript/consistent-type-definitions": "off",
+    "typescript/array-type": "off",
+    "typescript/strict-boolean-expressions": "off",
+    "typescript/no-confusing-void-expression": "off",
+    "typescript/no-unnecessary-type-constraint": "off",
+    "vitest/no-conditional-in-test": "off"
   },
   "env": {
     "builtin": true,
@@ -31,7 +52,7 @@
   ],
   "settings": {
     "react": {
-      "version": "19.3"
+      "version": "19"
     }
   }
 }

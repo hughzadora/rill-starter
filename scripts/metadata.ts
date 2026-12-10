@@ -21,6 +21,12 @@ import Ajv2020 from "ajv/dist/2020"
 
 const ROOT = join(import.meta.dirname, "..")
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value)
+
+const errorMessage = (error: unknown) =>
+  error instanceof Error ? error.message : String(error)
+
 export type Result = { ok: boolean; message: string }
 
 export type ImageSpec = { path: string; width: number; height: number; max_bytes: number }
@@ -50,7 +56,7 @@ export function validateAgainstSchema(
 ): { valid: boolean; errors: string[] } {
   const ajv = new Ajv2020({ allErrors: true, strict: false })
   const validate = ajv.compile(schema)
-  const valid = validate(data) as boolean
+  const valid = validate(data)
   const errors = (validate.errors ?? []).map(
     (e) => `${e.instancePath || "(root)"} ${e.message}`,
   )
@@ -70,8 +76,8 @@ export function readVersion(root: string, manifestPath: string): string | null {
   const abs = join(root, manifestPath)
   if (!existsSync(abs)) return null
   try {
-    const value = JSON.parse(readFileSync(abs, "utf8")) as { version?: unknown }
-    return typeof value.version === "string" ? value.version : null
+    const value: unknown = JSON.parse(readFileSync(abs, "utf8"))
+    return isRecord(value) && typeof value.version === "string" ? value.version : null
   } catch {
     return null
   }
@@ -130,8 +136,10 @@ export function checkAssets(
   size: (path: string) => number | null,
 ): Result[] {
   const results: Result[] = []
-  const assets = metadata.assets ?? {}
-  for (const [key, spec] of Object.entries(assets) as Array<[string, ImageSpec]>) {
+  const assets: Partial<Record<"icon" | "social_preview", ImageSpec>> =
+    metadata.assets ?? {}
+  for (const [key, spec] of Object.entries(assets)) {
+    if (spec === undefined) continue
     const bytes = read(spec.path)
     if (bytes === null) {
       results.push({ ok: false, message: `${key} asset ${spec.path} is missing` })
@@ -227,6 +235,72 @@ export function checkProtected(metadata: RepoMetadata, remote: RemoteIdentity): 
   return results
 }
 
+const isImageSpec = (value: unknown): value is ImageSpec =>
+  isRecord(value) &&
+  typeof value.path === "string" &&
+  typeof value.width === "number" &&
+  typeof value.height === "number" &&
+  typeof value.max_bytes === "number"
+
+/**
+ * Narrow a parsed `.github/repo-metadata.json` to the contract the script uses.
+ * The schema is validated separately; this guard keeps the TypeScript side
+ * honest at the same JSON boundary instead of asserting over `unknown`.
+ */
+export function isRepoMetadata(value: unknown): value is RepoMetadata {
+  if (!isRecord(value)) return false
+  const {
+    schema_version,
+    repository,
+    writable,
+    identity,
+    readme_markers,
+    protected: prot,
+    server_derived,
+    assets,
+  } = value
+  if (typeof schema_version !== "number" || typeof repository !== "string") return false
+  if (!isRecord(writable)) return false
+  if (typeof writable.description !== "string" || typeof writable.homepage !== "string")
+    return false
+  if (
+    !Array.isArray(writable.topics) ||
+    writable.topics.some((topic) => typeof topic !== "string")
+  )
+    return false
+  if (!isRecord(identity)) return false
+  if (
+    typeof identity.name !== "string" ||
+    typeof identity.maturity !== "string" ||
+    typeof identity.version_source !== "string"
+  )
+    return false
+  if (
+    !Array.isArray(readme_markers) ||
+    readme_markers.some((marker) => typeof marker !== "string")
+  )
+    return false
+  if (!isRecord(prot)) return false
+  if (
+    typeof prot.visibility !== "string" ||
+    typeof prot.is_template !== "boolean" ||
+    typeof prot.note !== "string"
+  )
+    return false
+  if (
+    !Array.isArray(server_derived) ||
+    server_derived.some((field) => typeof field !== "string")
+  )
+    return false
+  if (assets !== undefined) {
+    if (!isRecord(assets)) return false
+    if (assets.icon !== undefined && !isImageSpec(assets.icon)) return false
+    if (assets.social_preview !== undefined && !isImageSpec(assets.social_preview))
+      return false
+  }
+  return true
+}
+
 function gh(args: string[], input?: string) {
   return spawnSync("gh", args, { cwd: ROOT, encoding: "utf8", input, env: process.env })
 }
@@ -238,19 +312,18 @@ export function fetchRemote(repository: string): RemoteIdentity {
       `gh api repos/${repository} failed: ${res.stderr.trim() || res.status}`,
     )
   }
-  const body = JSON.parse(res.stdout) as {
-    description: string | null
-    homepage: string | null
-    topics?: string[]
-    visibility?: string
-    is_template?: boolean
+  const body: unknown = JSON.parse(res.stdout)
+  if (!isRecord(body)) {
+    throw new Error(`gh api repos/${repository} returned a non-object body`)
   }
   return {
-    description: body.description,
-    homepage: body.homepage,
-    topics: body.topics ?? [],
-    visibility: body.visibility ?? "unknown",
-    is_template: body.is_template ?? false,
+    description: typeof body.description === "string" ? body.description : null,
+    homepage: typeof body.homepage === "string" ? body.homepage : null,
+    topics: Array.isArray(body.topics)
+      ? body.topics.filter((topic): topic is string => typeof topic === "string")
+      : [],
+    visibility: typeof body.visibility === "string" ? body.visibility : "unknown",
+    is_template: body.is_template === true,
   }
 }
 
@@ -354,8 +427,18 @@ function main(): void {
 
   const metadataPath = join(ROOT, ".github/repo-metadata.json")
   const schemaPath = join(ROOT, ".github/repo-metadata.schema.json")
-  const metadata = JSON.parse(readFileSync(metadataPath, "utf8")) as RepoMetadata
-  const schema = JSON.parse(readFileSync(schemaPath, "utf8")) as object
+  const metadataValue: unknown = JSON.parse(readFileSync(metadataPath, "utf8"))
+  const schemaValue: unknown = JSON.parse(readFileSync(schemaPath, "utf8"))
+  if (!isRepoMetadata(metadataValue)) {
+    console.error(".github/repo-metadata.json does not match the expected contract")
+    process.exit(1)
+  }
+  if (!isRecord(schemaValue)) {
+    console.error(".github/repo-metadata.schema.json is not a JSON object")
+    process.exit(1)
+  }
+  const metadata = metadataValue
+  const schema = schemaValue
 
   const groups: Array<[string, Result[]]> = [
     ["metadata", runLocal(ROOT, metadata, schema)],
@@ -395,7 +478,7 @@ function main(): void {
       groups.push(["remote", compareRemote(metadata, remote)])
       groups.push(["protected", checkProtected(metadata, remote)])
     } catch (error) {
-      groups.push(["remote", [{ ok: false, message: (error as Error).message }]])
+      groups.push(["remote", [{ ok: false, message: errorMessage(error) }]])
     }
   }
 

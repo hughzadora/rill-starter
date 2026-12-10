@@ -1,0 +1,53 @@
+version: 2
+
+# Dependency updates. Dependabot runs on GitHub's own infrastructure, so this
+# costs no Actions minutes.
+#
+#   - `bun`            the dependency tree Bun installs from `bun.lock`.
+#   - `github-actions` the pinned action SHAs in `.github/workflows/`.
+#
+# Weekly and coarsely grouped: one pull request carrying every routine minor and
+# patch update is cheaper to review than eight. Major versions are excluded from
+# the grouped updates because a major bump is a deliberate decision.
+
+updates:
+  - package-ecosystem: "bun"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "05:17"
+      timezone: "Etc/UTC"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    labels:
+      - "scope:dependencies"
+    groups:
+      routine-updates:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "05:17"
+      timezone: "Etc/UTC"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    labels:
+      - "scope:dependencies"
+    groups:
+      actions:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"

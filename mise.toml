@@ -1,14 +1,38 @@
 [tools]
+# The supported toolchain. Every version is the latest stable release of its
+# line, except `node`, which follows the active LTS line:
+#
+#   - `node` is the LTS release a project is expected to run on, not the newest
+#     Current release. The Node.js release schedule lists 24.x and 26.x as the
+#     active LTS lines; this pins the newest release of the one with the longer
+#     remaining support, so a project created from this template starts on a
+#     supported runtime.
+#   - `bun` is the package manager, the script runner, and the test runtime.
+#     Its latest stable release is pinned rather than a floating `latest`, so
+#     the lockfile and the `packageManager` field name the version CI resolves.
+#   - The rest are pinned exactly, so a green local run and a green hosted run
+#     mean the same thing.
+#
+# `npm:tsrs` is the type-aware linter Oxlint shells out to. It is not optional:
+# `oxlint --type-aware` enables rules that need type information, and without
+# this binary those rules stay inert while still reading as enabled, so a
+# project silently loses its promise, awaitable, and misused-promise checks.
+#
+# A tool is declared here only when the project actually invokes it. A
+# declaration nothing runs is configuration debt, and a version that no longer
+# resolves upstream fails `mise install` for every checkout.
 bun = "1.4.5"
-node = "26.14.0"
-"npm:oxlint" = "1.96.0"
-"npm:oxfmt" = "0.81.0"
+node = "26.15.0"
+"npm:oxlint" = "1.97.0"
+"npm:oxfmt" = "0.82.0"
 "npm:tsrs" = "7.1.0-beta.tsrs9"
-"npm:knip" = "6.51.1"
-"npm:lefthook" = "2.3.1"
+"npm:knip" = "6.55.0"
+"npm:lefthook" = "2.3.2"
 "npm:rev-dep" = "3.4.0"
-"npm:turbo" = "2.11.13"
+"npm:turbo" = "2.11.14"
 "npm:@commitlint/cli" = "21.3.0"
-"pypi:check-jsonschema" = "0.40.0"
-"pypi:semgrep" = "1.188.0"
+# Pinned by the quality gate rather than by this repository: the shipped runner
+# refuses a scanner whose version differs from its own pin, so this must equal
+# SEMGREP_VERSION in the rill-compiler package this project installs.
+"pipx:semgrep" = "1.188.0"
 typos = "1.53.0"

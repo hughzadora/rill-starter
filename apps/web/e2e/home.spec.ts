@@ -36,13 +36,13 @@ test("explains Rill Starter and supports the quick-start tabs", async ({ page })
   await expect(tabPanel).toHaveCSS("outline-style", "solid")
 
   await page.getByRole("link", { name: "Explore the Rill Starter" }).click()
-  await expect(page).toHaveURL(/#stack$/)
+  await expect(page).toHaveURL(/#stack$/u)
   await expect(
     page.getByRole("heading", { name: "A deliberate technology stack." }),
   ).toBeVisible()
 
   await page.getByRole("link", { name: "Third-party notices" }).click()
-  await expect(page).toHaveURL(/\/licenses\/NOTICE\.md$/)
+  await expect(page).toHaveURL(/\/licenses\/NOTICE\.md$/u)
   await expect(page.locator("body")).toContainText("@fontsource-variable/geist")
   await expect(page.locator("body")).toContainText("tailwindcss")
   await expect(page.locator("body")).toContainText("shadcn")

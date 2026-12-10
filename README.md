@@ -39,7 +39,7 @@
 
 Rill Starter is a project template, not an application framework, agent harness, project management platform, or ongoing dependency. Each project created from it owns its code and lifecycle independently. It targets TypeScript projects that may deliver through a web application, CLI, API, or another interface. The common baseline is TypeScript, Bun, Zod, and mise. Web delivery is an optional capability: remove `apps/web` and `packages/ui` when the product does not use it, and the core gates continue to verify the remaining workspaces.
 
-**Status:** Experimental, template version 0.2.0.
+**Status:** Experimental, template version 0.2.1.
 
 ## Preview
 

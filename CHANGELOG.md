@@ -2,6 +2,17 @@
 
 All notable changes to the Rill Starter template are documented here. The root `package.json` is the authoritative template version; application and package versions describe their own workspaces and do not set the template version.
 
+## 0.2.1
+
+### Fixed
+
+- `bun run check:quality` no longer scans the generated Web build output under `apps/web/dist`. The gate enumerates source extensions and skips only `node_modules` and `.git`, so the compiled assets in `apps/web/dist` were scanned, reported 80 findings of shipped anti-bypass rules, and overflowed the scanner buffer.
+
+### Changed
+
+- The `rill-compiler` development dependency and lockfile now pin Framework `v0.4.0` instead of `v0.1.0`. The dependency is installed as an exact GitHub Release tarball, so this is a pinned-version upgrade and not a range.
+- `v0.4.0` is backward compatible with this repository's configuration: the compiler schema still declares `schema_version` `1`, the only added property is the optional `identity.badges`, and with no badges declared the generated `README.md` renders identically. The release also ships an optional `rill-quality` CLI and a `quality/` payload; this template does not adopt them, and adopting them would add Semgrep and oasdiff as separate installs.
+
 ## 0.2.0
 
 ### Added

@@ -1,22 +1,21 @@
 [tools]
-# The supported toolchain. Every version is the latest stable release of its
-# line, except `node`, which follows the active LTS line:
+# The supported toolchain. Versions are pinned exactly, except `node`, which
+# follows the active LTS line:
 #
 #   - `node` is the LTS release a project is expected to run on, not the newest
-#     Current release. The Node.js release schedule lists 24.x and 26.x as the
-#     active LTS lines; this pins the newest release of the one with the longer
-#     remaining support, so a project created from this template starts on a
-#     supported runtime.
+#     Current release. As of 2026-12-10, Node.js 24 is Maintenance LTS and
+#     26 is Active LTS; this pins the newest Active LTS release so a project
+#     created from this template starts on the longest-supported runtime.
 #   - `bun` is the package manager, the script runner, and the test runtime.
 #     Its latest stable release is pinned rather than a floating `latest`, so
 #     the lockfile and the `packageManager` field name the version CI resolves.
 #   - The rest are pinned exactly, so a green local run and a green hosted run
 #     mean the same thing.
 #
-# `npm:tsrs` is the type-aware linter Oxlint shells out to. It is not optional:
-# `oxlint --type-aware` enables rules that need type information, and without
-# this binary those rules stay inert while still reading as enabled, so a
-# project silently loses its promise, awaitable, and misused-promise checks.
+# `npm:tsrs` is the pinned beta type-aware linter Oxlint shells out to. It is
+# not optional: `oxlint --type-aware` enables rules that need type information,
+# and without this binary those rules stay inert while still reading as enabled,
+# so a project silently loses its promise, awaitable, and misused-promise checks.
 #
 # A tool is declared here only when the project actually invokes it. A
 # declaration nothing runs is configuration debt, and a version that no longer

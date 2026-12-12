@@ -2,10 +2,6 @@
 # Preserve prose wrapping; the repository does not enforce a source line limit.
 disable = ["MD013"]
 
-[MD025]
-# Frontmatter is index metadata; the visible title is the Markdown H1.
-front-matter-title = ""
-
 [per-file-ignores]
 # Pull request titles are supplied by GitHub, outside the template body.
 ".github/pull_request_template.md" = ["MD041"]

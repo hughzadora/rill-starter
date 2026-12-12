@@ -12,7 +12,7 @@
     "maturity": "experimental",
     "version_source": "package.json"
   },
-  "readme_markers": ["**Status:** Experimental, template version {version}."],
+  "readme_markers": ["**Status:** Experimental."],
   "assets": {
     "social_preview": {
       "path": ".github/social-preview.png",

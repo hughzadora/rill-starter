@@ -1,13 +1,3 @@
----
-schema_version: 1
-id: optional-web
-type: guide
-title: Optional Web delivery
-status: active
-created: 2026-12-06
-updated: 2026-12-06
----
-
 # Optional Web delivery
 
 The common Rill Starter baseline is TypeScript, Bun, Zod, and mise. The TanStack Start application in `apps/web` and the shared shadcn/ui package in `packages/ui` are optional capabilities of the same template. A project that delivers through a CLI, an API, or another interface removes them instead of carrying an unused browser stack.
@@ -31,7 +21,7 @@ After removal, also:
 
 | Command                  | Behavior without Web                                                     |
 | ------------------------ | ------------------------------------------------------------------------ |
-| `bun run verify:fast`    | Formatting, lint, docs, template manifest, spelling, types, unit tests    |
+| `bun run verify:fast`    | Formatting, lint, template manifest, README, metadata, spelling, types, unit tests |
 | `bun run verify`         | Adds Knip, rev-dep, and `bun audit`                                      |
 | `bun run verify:web`     | Fails: no `web` workspace matched                                        |
 | `bun run setup:browser`  | Fails: no `web` workspace matched                                        |

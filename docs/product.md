@@ -1,13 +1,3 @@
----
-schema_version: 1
-id: product
-type: product
-title: Product blueprint (starter)
-status: active
-created: 2026-12-05
-updated: 2026-12-05
----
-
 # Product blueprint
 
 This file is starter content. Replace the examples with decisions for your product; remove sections that do not apply. Keep product intent and its Mermaid diagrams together here so the team can review the same source.

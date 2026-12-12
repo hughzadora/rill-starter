@@ -122,12 +122,12 @@ describe("README markers", () => {
   })
 
   test("passes when the README contains every marker", () => {
-    const readme = "**Status:** Experimental, template version 0.2.0.\n"
+    const readme = "**Status:** Experimental.\n"
     expect(checkReadmeMarkers(readme, metadata, "0.2.0").every((r) => r.ok)).toBe(true)
   })
 
-  test("fails when the status line drifts from the version", () => {
-    const readme = "**Status:** Experimental, template version 0.1.0.\n"
+  test("fails when the maturity marker drifts from metadata", () => {
+    const readme = "**Status:** Active.\n"
     const results = checkReadmeMarkers(readme, metadata, "0.2.0")
     expect(results.some((r) => !r.ok)).toBe(true)
   })

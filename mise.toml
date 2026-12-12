@@ -30,8 +30,6 @@ node = "26.15.0"
 "npm:rev-dep" = "3.4.0"
 "npm:turbo" = "2.11.14"
 "npm:@commitlint/cli" = "21.3.0"
-# Pinned by the quality gate rather than by this repository: the shipped runner
-# refuses a scanner whose version differs from its own pin, so this must equal
-# SEMGREP_VERSION in the rill-compiler package this project installs.
+# Pinned by Rill Framework v0.5.1 quality gate; its shipped runner requires this exact version.
 "pipx:semgrep" = "1.188.0"
 typos = "1.53.0"

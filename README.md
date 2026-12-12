@@ -3,203 +3,64 @@
 
 <div align="center">
   <h1>Rill Starter</h1>
-  <p><strong>An upstream-first TypeScript starter on Bun workspaces and Turborepo, with optional TanStack Start web delivery.</strong></p>
+  <p><strong>An upstream-first TypeScript starter on Bun workspaces and Turborepo.</strong></p>
+  <p><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License MIT" /></a></p>
   <p><a href="https://github.com/hughzadora/rill-starter/issues">Report a bug or request a feature</a></p>
 </div>
-<details>
-  <summary>Table of Contents</summary>
 
-  <ol>
-    <li><a href="#about-the-project">About The Project</a>    </li>
-    <li><a href="#preview">Preview</a>    </li>
-    <li><a href="#getting-started">Getting Started</a>      <ul>
-        <li><a href="#installation">Installation</a></li>
-        <li><a href="#run">Run</a></li>
-        <li><a href="#verify">Verify</a></li>
-        <li><a href="#test">Test</a></li>
-      </ul>    </li>
-    <li><a href="#what-you-get">What You Get</a>    </li>
-    <li><a href="#workspace">Workspace</a>    </li>
-    <li><a href="#optional-web-delivery">Optional Web Delivery</a>    </li>
-    <li><a href="#checks">Checks</a>    </li>
-    <li><a href="#template-version">Template Version</a>    </li>
-    <li><a href="#repository-identity">Repository Identity</a>    </li>
-    <li><a href="#project-independence">Project Independence</a>    </li>
-    <li><a href="#troubleshooting-and-recovery">Troubleshooting and Recovery</a>    </li>
-    <li><a href="#contributing">Contributing</a>    </li>
-    <li><a href="#companion-framework">Companion Framework</a>    </li>
-    <li><a href="#documentation">Documentation</a>    </li>
-    <li><a href="#license">License</a>    </li>
-  </ol>
-</details>
+## Overview
 
-## About The Project
+An independent TypeScript starter for Bun workspaces with optional TanStack Start delivery.
 
-**An upstream-first TypeScript starter on Bun workspaces and Turborepo, with optional TanStack Start web delivery.**
+**Status:** Experimental.
 
-Rill Starter is a project template, not an application framework, agent harness, project management platform, or ongoing dependency. Each project created from it owns its code and lifecycle independently. It targets TypeScript projects that may deliver through a web application, CLI, API, or another interface. The common baseline is TypeScript, Bun, Zod, and mise. Web delivery is an optional capability: remove `apps/web` and `packages/ui` when the product does not use it, and the core gates continue to verify the remaining workspaces.
+## Features
 
-**Status:** Experimental, template version 0.2.1.
-
-## Preview
-
-![The Rill Starter landing page: a restrained light interface with the headline "Start with what already works.", a workspace preview, and a technology overview](docs/assets/hero-desktop.png)
+Bun workspaces, Turborepo, TypeScript, Zod contracts, pinned development tools, and tiered verification. The optional Web workspace provides TanStack Start and shared UI components.
 
 ## Getting Started
 
-Requirements: [mise](https://mise.jdx.dev). Tool versions are pinned in [`mise.toml`](mise.toml).
-
-Open the local address the dev server prints (by default `http://localhost:3000`). Bun manages dependencies, and the committed `bun.lock` is authoritative. After changing workspace manifests, run `bun install` to update the lockfile.
-
-`bun run dev` and `bun run preview` listen on all interfaces, so the Web application is reachable from other devices on the local network. Vite still rejects unknown hostnames through `server.allowedHosts`; access it by LAN IP, or add a hostname to that option when a product needs one.
-
-### Installation
+Requirements: [mise](https://mise.jdx.dev). See [AGENTS.md](AGENTS.md) for repository-specific engineering rules and [the optional Web guide](docs/guides/optional-web.md) for Web workspace details.
 
 ```sh
 mise install
 bun install --frozen-lockfile
 ```
 
-### Run
+## Usage
+
+Rill Starter is a template. Adapt its workspaces and configuration to the product, and remove the optional Web workspaces when they are not needed. Read [the product blueprint](docs/product.md) for product intent and acceptance examples.
+
+Run
 
 ```sh
 bun run dev
 ```
 
-### Verify
+## Development
+
+Run the core checks with `bun run verify`; run Web build and browser checks with `bun run verify:web`. The Web checks require the Chromium headless shell, installed with `bun run setup:browser`.
+
+Check
 
 ```sh
 bun run verify:fast
 ```
 
-### Test
+Test
 
 ```sh
 bun run test
 ```
 
-## What You Get
+## Project Structure
 
-| Area | Included |
-| --- | --- |
-| Workspace | Bun workspaces, Turborepo task graph, one committed lockfile |
-| Toolchain | mise-pinned Node LTS and Bun, with type-aware Oxlint and Oxfmt at the core of every check |
-| Contracts | `packages/core` with Zod schemas and their tests |
-| Quality gates | Oxlint, Oxfmt, TypeScript, Vitest, Knip, rev-dep, typos, Rill quality, Lefthook with Commitlint |
-| Documentation | Validated Markdown with frontmatter, a generated index, and an archive |
-| Optional Web | React 19, Vite 8, TanStack Start and Router, shadcn/ui with Base UI, Tailwind CSS v4, Motion, Geist, Playwright, axe-core |
-| Optional UI package | Accessible button, badge, card, and tabs components with shared design tokens |
-
-Hono, TanStack Query, Drizzle, Better Auth, and Cloudflare services are not preinstalled obligations. Add them only when a product requirement needs them and qualify the current upstream integration.
-
-## Workspace
-
-```text
-apps/
-  web/                 Optional TanStack Start application and browser tests
-packages/
-  core/                Zod contracts shared by every project type
-  ui/                  Optional shared shadcn/ui components and design tokens
-docs/
-  index.md             Generated entry point to active documentation
-  guides/              Maintained Markdown documents
-  assets/              Screenshots used by this README
-scripts/               Documentation, template, and metadata checks
-licenses/              License text for core template dependencies
-AGENTS.md              Repository-specific contribution guidance
-mise.toml              Pinned development toolchain
-turbo.json             Turborepo task graph
-```
-
-The web scaffold was created with the official shadcn/ui CLI using its TanStack Start monorepo template and Base UI primitives. Rill Starter does not maintain a custom project generator or a second template tree. TanStack Router's `src/routeTree.gen.ts` is generated build output: it is ignored by Git, excluded from linting, and regenerated by Vite during `typecheck` and `build`.
-
-## Optional Web Delivery
-
-The template ships a runnable web application so a Web project starts from a working slice. A project that delivers through another interface removes it instead of carrying an unused stack:
-
-```sh
-rm -rf apps/web packages/ui
-bun install
-```
-
-Then update the project's own documentation, remove the Web sections from `THIRD-PARTY-NOTICES.md`, and drop the `web` references in the root scripts if the product does not need them. The committed lockfile is regenerated by `bun install`; `bun install --frozen-lockfile` applies only to an unmodified checkout.
-
-Without the Web workspace, `bun run verify` still runs against `packages/core` and the repository scripts, and it neither installs Playwright/axe-core nor invokes Chromium. `bun run verify:web`, `bun run test:e2e`, and `bun run setup:browser` report that no `web` workspace matched rather than silently passing. See the [optional Web guide](docs/guides/optional-web.md) for the full removal and verification steps.
-
-## Checks
-
-- **Before a PR:** `bun run verify:fast` checks formatting, lint, documentation, the template manifest, repository metadata, spelling, types, and unit tests.
-- **Core integration:** `bun run verify` adds the shipped Rill quality gate (`rill-quality rules` from the `rill-compiler` package, requiring Semgrep via mise), dependency and architecture checks, and the dependency audit. The quality gate scans the Git source set without generated-file exclusions. It does not run a build, install a browser, or depend on the Web workspace, so it works unchanged for non-Web projects.
-- **Web integration:** `bun run verify:web` builds the web application and runs its Playwright and axe-core checks. Install the Chromium headless shell once with `bun run setup:browser`; tests run headless and never download or launch the full browser.
-- **Everything:** `bun run verify:integration` runs the core and Web phases. Use it only when the Web workspace exists.
-
-Every pull request into `main` runs the core gate on Linux with the same versions from [`mise.toml`](mise.toml) and the committed lockfile, plus the Web gate when `apps/web` is present; pushes to `main` repeat that verification on the merged result. A weekly schedule runs CodeQL, and Dependabot proposes grouped weekly updates for Bun dependencies and pinned Actions. If the required environment is unavailable locally, run [CI manually](https://github.com/hughzadora/rill-starter/actions/workflows/ci.yml) on the candidate branch.
-
-## Template Version
-
-The root `package.json` carries the template's SemVer manifest version; workspace package versions describe those packages independently. The [`CHANGELOG.md`](CHANGELOG.md) records template milestones. SemVer uses these rules:
-
-- **Major:** an incompatible scaffold, workspace, or supported toolchain change that requires consumer migration.
-- **Minor:** a backward-compatible scaffold capability or supported tool added to new projects created from the template.
-- **Patch:** backward-compatible fixes to the scaffold, its defaults, or its documentation.
-
-Version tags use annotated Git tags (`v<version>`) on the exact verified `main` commit after the change is merged. Version tags are immutable; rollback references use separate names and never move a published version tag. GitHub Releases, npm publication, deployment, and automated release pipelines are not part of this policy. Identify a checkout with `git describe --tags --exact-match` when it is tagged, or read the root `package.json` and compare the checkout with the corresponding changelog entry.
-
-## Repository Identity
-
-[`.github/repo-metadata.json`](.github/repo-metadata.json) is the one authority for the repository's writable GitHub identity: description, homepage, topics, the status line above, and the Social Preview source. It separates three kinds of field:
-
-- **Writable:** description, homepage, and topics. `bun run check:metadata:sync` writes only these, reads the repository back, and verifies the result; it writes nothing when the remote already matches.
-- **Server-derived:** stars, forks, watchers, open issues, and the last push. These are read for context and never written.
-- **Protected:** visibility, the template flag, branch protection, and security settings. Sync never touches them; they change only through an explicit Owner decision in the GitHub UI.
-
-`bun run check:metadata` validates the file offline; `bun run check:metadata:remote` also compares the live repository. The README status line and the declared image are checked against this file on every `bun run verify:fast`.
-
-GitHub has no documented CLI or public API for uploading a Social Preview, so [`.github/social-preview.png`](.github/social-preview.png) is uploaded manually in **Settings → Social preview → Edit**.
-
-## Project Independence
-
-A project created from Rill Starter owns its code, configuration, data, infrastructure, and lifecycle. It does not need this repository, Rill Framework, Magpie, or a specific agent client at runtime. Use the upstream project directly when creating a new starter, then adapt the result to the product.
-
-When adopting this template, replace the Rill Starter name and project description with the new product's identity, then update `.github/repo-metadata.json` and the status line together. Replace or remove example content that does not describe the product. Add screenshots or badges only when they show the real product or link to a verified status; remove unverified placeholders. The [product blueprint](docs/product.md) and [documentation lifecycle guide](docs/guides/documentation.md) explain how to adapt the starter documents.
-
-## Troubleshooting and Recovery
-
-- **`mise install` fails.** Check that mise is installed and on `PATH`, and that the tool versions in [`mise.toml`](mise.toml) are available for the current platform. The pinned versions are the supported toolchain.
-- **`bun install --frozen-lockfile` fails after editing a manifest.** The lockfile is stale. Run `bun install` to regenerate it, review the lockfile diff, and commit it with the manifest change.
-- **Type-aware linting reports a missing TypeScript binary.** `oxlint --type-aware` resolves types through `tsrs-lint`, which mise installs from `npm:tsrs`. Run `mise install` rather than adding an ad hoc local shim.
-- **`rill-quality rules` reports a scanner mismatch.** The shipped quality runner pins its Semgrep version; use the matching `pipx:semgrep` version in [`mise.toml`](mise.toml). Do not bypass the check by changing its version assertion.
-- **A browser test cannot launch Chromium.** Run `bun run setup:browser` once. The tests install and use only the Chromium headless shell; a full browser install is not required.
-- **`bun run verify:web` says no workspace matched.** The Web workspaces were removed. That is expected for a non-Web project; use `bun run verify` instead.
-- **`bun run check:docs` fails after adding a document.** Give the document valid frontmatter and run `bun run docs:index` to regenerate the index, then re-run the check.
-- **`bun run check:metadata` reports drift.** Either apply the contract with `bun run check:metadata:sync`, or update `.github/repo-metadata.json` when the contract is what is out of date. Do not edit the remote by hand.
-- **`bun run check:typos` flags a word.** Fix the spelling, or add a justified entry to the typos configuration when the word is a real identifier.
+Deployable applications live in `apps/`, shared packages in `packages/`, and repository checks in `scripts/`. `packages/core` contains contracts shared by project types; `packages/ui` is optional for Web projects.
 
 ## Contributing
 
-Use the [issue chooser](https://github.com/hughzadora/rill-starter/issues/new/choose) to report bugs or propose changes. For pull requests, describe the change and link its issue when applicable.
-
-Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/hughzadora/rill-starter/security/advisories/new). Do not post vulnerability details in a public issue.
-
-## Companion Framework
-
-[Rill Framework](https://github.com/hughzadora/rill-framework) is the agent project-development framework and design used to develop Rill Starter. The two projects dogfood each other: Rill Starter development uses Rill Framework, while real development feedback improves the framework.
-
-Install the complete Rill Framework plugin through a native plugin marketplace:
-
-- Claude Code: `/plugin marketplace add hughzadora/rill-framework`, then `/plugin install rill-framework@rill-framework`.
-- Codex: `codex plugin marketplace add hughzadora/rill-framework --ref main`, then open `/plugins` and install the complete Rill Framework plugin.
-- Oh My Pi (OMP): `/marketplace add hughzadora/rill-framework`, then `/plugin install rill-framework@rill-framework`.
-
-See the [Rill Framework installation guide](https://github.com/hughzadora/rill-framework#install) for current host-specific steps. Rill Framework is optional for projects created from Rill Starter; those projects can continue independently.
-
-## Documentation
-
-- [Documentation index](docs/index.md) — canonical entry point for maintained project documentation.
-- [Product blueprint](docs/product.md) — optional starter for recording product intent, workflows, acceptance criteria, open decisions, and related Mermaid diagrams. Replace its examples with approved product decisions or remove it.
-- [Repository identity](docs/guides/repository-identity.md) — how the metadata contract, drift check, and sync work.
-- [Third-party notices](THIRD-PARTY-NOTICES.md) — core and optional Web license inventory and bundled notice files.
+Use the [issue chooser](https://github.com/hughzadora/rill-starter/issues/new/choose) to report bugs or propose changes. Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/hughzadora/rill-starter/security/advisories/new). See [the optional Web guide](docs/guides/optional-web.md) when adapting the Web workspace.
 
 ## License
 
-Rill Starter is licensed under [MIT](LICENSE).
+Licensed under <a href="LICENSE">MIT</a>.
